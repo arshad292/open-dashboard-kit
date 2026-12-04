@@ -7,20 +7,23 @@
 - [x] CI dependency installation, lint, type check and production build (initial commit)
 - [x] Browser smoke checks and screenshot artifact (commit `9bda16e`)
 - [ ] Commit lockfile
-- [ ] Deploy a demonstration and publish first tagged release after verification
+- [x] Deploy initial analytics demonstration (see README)
+- [ ] Publish first tagged release after verification
 
 ## Component library (0.2)
 - [ ] Generalized table and chart interfaces; loading and error state components
 - [ ] Accessibility audit and Playwright regression tests
 - [ ] Document public APIs; evaluate source registry and installable package distribution
-- [ ] Add accessibility, data visualization and design system skills
+- [x] Add seven additional Agent Skills and skill directory (source)
+- [x] Add template gallery and component usage examples (source)
 
 ## Templates (0.3+)
-- [ ] Logistics and freight: shipment tracking, exceptions, carrier metrics
-- [ ] CRM: pipeline and sales funnel
-- [ ] E-commerce: conversion and product performance
-- [ ] Finance: cash flow and reconciliations
-- [ ] Project management and administration
+- [x] Logistics and freight: synthetic shipments, exceptions, carrier metrics
+- [x] CRM: synthetic pipeline and win rate
+- [x] E-commerce: synthetic product performance and inventory
+- [x] Finance: synthetic invoice balances and overdue receivables
+- [x] Project management and administration: synthetic tasks and user accounts
+- [ ] Verify expanded routes and deploy updated demonstration; add domain-specific live integrations as needed
 
 ## Publication and maintenance
 - [ ] Publish verified demos, screenshots and installation examples

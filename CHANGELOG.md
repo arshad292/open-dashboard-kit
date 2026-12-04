@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — Development candidate
+
+- Add six domain-specific dashboard examples using shared interactive workspace components.
+- Add template gallery, component usage examples and Agent Skills directory.
+- Add seven portable Agent Skills with Claude Code mirrors and structural tests.
+- Improve analytics section navigation and sticky-header anchor spacing.
+- Add browser route regression checks and CI lockfile artifact capture. Verification pending.
+
 ## 0.1.0 — Unreleased
 
 - Add the analytics dashboard template and synthetic data model.

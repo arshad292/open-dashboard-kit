@@ -7,7 +7,7 @@
 
 Open Dashboard Kit is an MIT-licensed, source-first collection of React dashboard components, working templates and portable Agent Skills. Instead of starting from an empty admin shell, developers can reuse complete workflows and transparent metric calculations, then replace the synthetic data with their own services.
 
-> Early development (0.1.0). The analytics template is implemented; other templates are planned. This is a source kit, not a published npm package or a production analytics service.
+> Early development (0.2.0 candidate). Seven dashboard examples and eight Agent Skills are included in the source. The deployed demo may lag the source until deployment is verified. This is not a published npm package or production business service.
 
 **Live demo** · [Open Dashboard Kit on Vercel](https://open-dashboard-kit.vercel.app/)
 
@@ -19,7 +19,12 @@ Open Dashboard Kit is an MIT-licensed, source-first collection of React dashboar
 - 7-, 30- and 90-day windows over 180 days of deterministic, synthetic transactions.
 - Search, status filtering, sorting, pagination, and CSV export of matching rows.
 - Reusable source components, shared CSS design tokens and a mobile navigation dialog.
-- A portable dashboard-design Agent Skill and project-local Claude Code installation.
+- Eight portable Agent Skills and their project-local Claude Code copies.
+- Six additional interactive synthetic workspaces, template gallery, component usage examples and skill directory. See [template definitions](docs/templates.md) and [skills](docs/skills.md).
+
+## Browse the toolkit
+
+After starting the current source locally, visit `/templates` (seven dashboards), `/components` (component examples), and `/skills` (Agent Skills directory). The original analytics page is `/`.
 
 ## Dashboard screenshots
 
@@ -92,7 +97,7 @@ See [architecture notes](docs/architecture.md) and [metric definitions](docs/met
 
 ## Roadmap
 
-Analytics foundation → component library and registry → logistics/freight → CRM → e-commerce → finance → project management → administration. See [roadmap](docs/roadmap.md). Contributions addressing actual user needs are welcome.
+Analytics foundation → seven domain examples and eight Agent Skills → generalized components, registry and package distribution → real-world adapters and community maintenance. See [roadmap](docs/roadmap.md). Contributions addressing actual user needs are welcome.
 
 ## Contributing and security
 

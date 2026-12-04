@@ -49,3 +49,26 @@ test('mobile layout and keyboard navigation', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.screenshot({ path: screenshots + '/mobile-light.png', fullPage: true, animations: 'disabled' });
 });
+
+test('toolkit gallery, six domain dashboards, filters and component examples', async ({page})=>{
+  await page.goto('/templates');
+  await expect(page.getByRole('heading',{name:'Dashboard templates'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Open template'})).toHaveCount(7);
+  for(const [slug,title] of [['logistics','Logistics & freight'],['crm','CRM & sales'],['ecommerce','E-commerce'],['finance','Finance & accounting'],['projects','Project management'],['admin','Admin management']]){
+    await page.goto('/templates/'+slug);
+    await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();
+    await expect(page.locator('.kpi')).toHaveCount(4);
+    await expect(page.locator('.workspace-bar').first()).toBeVisible();
+    await page.getByLabel('Search records').fill('no-matching-record-xyz');
+    await expect(page.getByText('No matching records. Clear a filter to continue.')).toBeVisible();
+    await expect(page.getByRole('button',{name:'Export CSV'})).toBeDisabled();
+    await page.getByLabel('Search records').fill('');
+    await expect(page.getByRole('button',{name:'Export CSV'})).toBeEnabled();
+  }
+  await page.goto('/skills');
+  await expect(page.getByRole('heading',{name:'Eight Agent Skills'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'View skill source'})).toHaveCount(8);
+  await page.goto('/components');
+  await expect(page.getByRole('heading',{name:'Reusable components'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Copy usage'})).toHaveCount(6);
+});
