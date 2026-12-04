@@ -9,6 +9,8 @@ Open Dashboard Kit is an MIT-licensed, source-first collection of React dashboar
 
 > Early development (0.1.0). The analytics template is implemented; other templates are planned. This is a source kit, not a published npm package or a production analytics service.
 
+**Live demo** · [Open Dashboard Kit on Vercel](https://open-dashboard-kit.vercel.app/)
+
 ## What's inside
 
 - Responsive analytics workspace with persistent light/dark/system-initial theme.
@@ -38,7 +40,7 @@ Open [http://localhost:3000](http://localhost:3000). No account, API key or data
 
 ## Deploy a demo
 
-Import this repository into [Vercel](https://vercel.com/new) as a Next.js project, using the repository root and default build settings. Select Node.js 22.x and the `master` production branch. No environment variables are required. A public demo URL will be added here after deployment is verified.
+Import this repository into [Vercel](https://vercel.com/new) as a Next.js project, using the repository root and default build settings. Select Node.js 22.x and the `master` production branch. No environment variables are required.
 
 ## Quality checks
 
