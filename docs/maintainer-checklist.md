@@ -1,7 +1,7 @@
 # Maintainer checklist
 
-Before each release: review changed code, commit the resolved dependency lockfile, verify CI against the exact release commit, check browser behavior and accessibility, review dependencies and license obligations, and deploy the verified source. Publish release notes and known limitations.
+Before a release, review the patch and the resolved lockfile. Verify CI against the release commit, review keyboard and responsive behavior, capture actual desktop and mobile screenshots, and deploy the verified source. Record deployment and test evidence with the change.
 
-For community feedback, ask developers to try a template or skill in a real workflow. Request reproducible issues, accessibility reports and suggestions. Record adoption only when supported by actual usage or public downstream projects. Do not purchase engagement, automate artificial contribution metrics, or claim adoption based solely on a deployment.
+Use all eight Agent Skills to review dashboard structure, workflows, semantic tokens, data visualization, layout, accessibility, code correctness, and shipment calculations. Confirm that metrics agree with filtered records and that CSV serialization protects formula-like cells.
 
-Current release blockers: dependency lockfile not committed, expanded browser suite not yet verified, full accessibility audit not performed, and Vercel Git connection not configured. See CI artifacts for the resolved lockfile and screenshots.
+For community feedback, ask developers to try a template or skill in a real workflow. Request reproducible issues and accessibility reports. Document adoption when supported by actual downstream projects or usage.

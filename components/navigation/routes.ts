@@ -1,0 +1,24 @@
+import { Boxes, ChartNoAxesCombined, CircleDollarSign, ClipboardList, Code2, Layers3, ShieldCheck, ShoppingBag, Truck, UsersRound, WandSparkles } from 'lucide-react';
+
+export const dashboardRoutes = [
+  { href: '/', label: 'Analytics', icon: ChartNoAxesCombined, keywords: 'commerce reports revenue orders performance' },
+  { href: '/templates/logistics', label: 'Logistics', icon: Truck, keywords: 'freight carrier shipment delivery exception' },
+  { href: '/templates/crm', label: 'CRM & sales', icon: UsersRound, keywords: 'pipeline stage opportunity deal conversion' },
+  { href: '/templates/ecommerce', label: 'E-commerce', icon: ShoppingBag, keywords: 'inventory sku product returns stock' },
+  { href: '/templates/finance', label: 'Finance', icon: CircleDollarSign, keywords: 'invoice aging accounts receivable payments' },
+  { href: '/templates/projects', label: 'Projects', icon: ClipboardList, keywords: 'backlog team project tasks blockers delivery' },
+  { href: '/templates/admin', label: 'Admin', icon: ShieldCheck, keywords: 'access account role members mfa security' },
+];
+
+export const toolkitRoutes = [
+  { href: '/templates', label: 'Templates', icon: Layers3, keywords: 'gallery seven domain examples dashboard' },
+  { href: '/components', label: 'Components', icon: Code2, keywords: 'showcase design system code reusable source library' },
+  { href: '/skills', label: 'Agent Skills', icon: WandSparkles, keywords: 'claude instructions accessibility agent review' },
+];
+
+export const analyticsSections = [
+  { href: '/#performance', label: 'Performance charts', icon: ChartNoAxesCombined, keywords: 'analytics charts channel revenue' },
+  { href: '/#transactions', label: 'Transactions', icon: Boxes, keywords: 'analytics orders table csv filter' },
+];
+
+export const routes = [...dashboardRoutes, ...toolkitRoutes, ...analyticsSections];

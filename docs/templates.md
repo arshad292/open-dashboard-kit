@@ -1,14 +1,17 @@
 # Dashboard templates
 
-Analytics remains the original commerce reporting reference. Six additional read-only synthetic workspaces demonstrate distinct domain models and metric definitions. Visit `/templates` to choose one.
+The seven templates use deterministic fictional records and a fixed sample date of November 30, 2026.
 
-| Workspace | Metrics and workflow |
-|---|---|
-| Logistics | Shipment status, exceptions, delivered on-time rate, actual spend in USD |
-| CRM | Open deals, probability-weighted open pipeline, won value, win rate among closed deals |
-| E-commerce | Revenue after sample returns, sold units, return rate, low/out-of-stock SKUs |
-| Finance | Invoiced, collected, outstanding and overdue balances; snapshot 2026-11-30 |
-| Projects | Task count, completion rate, blockers and unfinished estimated effort |
-| Admin | Account counts, active users, invitations and active-user MFA coverage |
+| Workspace | Scope and diagnostic views | Actionable details |
+|---|---|---|
+| Analytics | 7, 30, or 90 days, paid revenue trend, channel share, order outcomes | Filter and export transactions without changing period-level KPIs |
+| Logistics | All shipments, needs attention, or delivered; carrier spend and shipment status | Exception desk shows affected lanes, promise dates, and exception reasons |
+| CRM | All, open, or closed deals; pipeline stages and opportunity values by owner | Follow-ups are sorted by date; closed deals retain conversion context |
+| E-commerce | All products, replenishment, or returns; inventory and item performance | Reorder list prioritizes lowest stock below 24 units |
+| Finance | All invoices, overdue, or with balances; receivables aging and department exposure | Collections queue prioritizes larger overdue balances |
+| Projects | All tasks, blocked, or unfinished; workflow stages and effort by team | Blocked queue identifies tasks, owners, and dependencies |
+| Admin | All accounts, review access, or suspended; role counts and active MFA coverage | Access review highlights invitations and active accounts without MFA |
 
-All six examples share the workspace dashboard, filter logic, sort, paginated table, CSV export and category totals. Filters affect all visible metrics and records. The analytics page retains its existing separate table-local filters. None of these templates perform live transactions or authorize account changes. Use typed adapters, validated API data and appropriate server-side access controls in production.
+Each of the six domain workspaces derives headline metrics, its diagnostic chart, the queue, and exported records from the active filters. Category comparison bars keep sibling categories in view while applying a selected category to the rest of the workspace. The analytics date range drives its summary metrics; order filters apply locally to transactions. In every table CSV covers the full filtered result set, with visible columns.
+
+See [metric definitions](metrics.md) and [architecture](architecture.md) before attaching provider data. Real mutations and account authorization belong in a separately configured server integration.

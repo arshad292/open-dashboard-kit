@@ -1,6 +1,17 @@
-import Link from 'next/link';
-import {Card} from '@/components/ui/card';
-import {Button} from '@/components/ui/button';
-import {ComponentSource} from '@/components/ui/component-source';
-const examples=[{name:'Button',path:'components/ui/button.tsx',usage:'<Button variant="primary" onClick={save}>Save changes</Button>'},{name:'Card',path:'components/ui/card.tsx',usage:'<Card className="chart-panel"><h2>Summary</h2></Card>'},{name:'KPI card',path:'components/dashboard/kpi-card.tsx',usage:'<KpiCard label="Revenue" value="$100" delta={12} icon={DollarSign} />'},{name:'Revenue chart',path:'components/charts/revenue-chart.tsx',usage:'<RevenueChart data={[{date:"2026-11-30", revenue:100, orders:2}]} />'},{name:'Channel chart',path:'components/charts/channel-chart.tsx',usage:'<ChannelChart data={[{name:"Direct",value:100}]} />'},{name:'Orders table',path:'components/tables/orders-table.tsx',usage:'<OrdersTable orders={orders} />'}];
-export default function Components(){return <main className="main-content"><nav className="toolkit-links"><Link href="/">← Analytics</Link><Link href="/templates">Templates</Link><Link href="/skills">Agent Skills</Link></nav><div className="intro"><div><p className="eyebrow">OPEN DASHBOARD KIT / COMPONENTS</p><h1>Reusable components</h1><p>Copy usage examples and inspect the complete MIT-licensed source.</p></div></div><Card className="chart-panel"><h2>Button variants</h2><div className="toolkit-links"><Button variant="primary">Primary</Button><Button variant="outline">Outline</Button><Button variant="ghost">Ghost</Button><Button disabled>Disabled</Button></div></Card><div className="template-grid">{examples.map(e=><Card key={e.path} className="chart-panel"><h2>{e.name}</h2><ComponentSource code={e.usage}/><a className="btn btn-outline" href={'https://github.com/arshad292/open-dashboard-kit/blob/master/'+e.path}>View complete source</a></Card>)}</div></main>;}
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { Showcase } from '@/components/ui/showcase';
+import { PageHeading } from '@/components/ui/kit';
+import { catalog } from '@/lib/component-catalog';
+
+export const metadata = { title: 'Components' };
+export const dynamic = 'force-static';
+
+export default async function Components() {
+  const paths = [...new Set(catalog.map(entry => entry[2]))];
+  const files = await Promise.all(paths.map(async path => [path, await readFile(join(process.cwd(), 'components', path.slice('components/'.length)), 'utf8')] as const));
+  return <>
+    <PageHeading title="Reusable components" label="Component library" description="Try live React examples and copy the usage or complete MIT-licensed source."/>
+    <Showcase sources={Object.fromEntries(files)}/>
+  </>;
+}

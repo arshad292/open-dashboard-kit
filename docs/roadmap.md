@@ -1,30 +1,23 @@
 # Roadmap
 
-## Foundation (0.1)
-- [x] Analytics sample and shared data model
-- [x] Source components, tokens and initial dashboard-design skill
-- [x] Unit tests and CI configuration
-- [x] CI dependency installation, lint, type check and production build (initial commit)
-- [x] Browser smoke checks and screenshot artifact (commit `9bda16e`)
-- [ ] Commit lockfile
-- [x] Deploy initial analytics demonstration (see README)
-- [ ] Publish first tagged release after verification
+## Dashboard toolkit
 
-## Component library (0.2)
-- [ ] Generalized table and chart interfaces; loading and error state components
-- [ ] Accessibility audit and Playwright regression tests
-- [ ] Document public APIs; evaluate source registry and installable package distribution
-- [x] Add seven additional Agent Skills and skill directory (source)
-- [x] Add template gallery and component usage examples (source)
+- [x] Seven synthetic templates, including domain-specific queues and charts
+- [x] Eight portable Agent Skills with synchronized Claude Code copies
+- [x] Responsive shell, command search, and light/dark appearance
+- [x] Generalized tables, reusable state components, and interactive component catalog
+- [x] Checked-in dependency lockfile and reproducible build instructions
+- [x] Browser regression tests and screenshot capture
 
-## Templates (0.3+)
-- [x] Logistics and freight: synthetic shipments, exceptions, carrier metrics
-- [x] CRM: synthetic pipeline and win rate
-- [x] E-commerce: synthetic product performance and inventory
-- [x] Finance: synthetic invoice balances and overdue receivables
-- [x] Project management and administration: synthetic tasks and user accounts
-- [ ] Verify expanded routes and deploy updated demonstration; add domain-specific live integrations as needed
+## Distribution and accessibility
 
-## Publication and maintenance
-- [ ] Publish verified demos, screenshots and installation examples
-- [ ] Gather real feedback, fix issues and document adoption only when evidenced
+- [ ] Evaluate a source registry or installable component package and pick a versioning policy
+- [ ] Complete a navigation and chart review with assistive technologies and multiple browser engines
+- [ ] Add small adapter examples for validated APIs and server-side authorization
+- [ ] Publish a tagged release after maintainer review
+
+## Deployment and maintenance
+
+- [ ] Link the GitHub repository to the existing Vercel project for automatic releases
+- [ ] Gather feedback on reusable APIs and the domain workflows
+- [ ] Prioritize integrations and changes using reproducible issues and documented downstream use

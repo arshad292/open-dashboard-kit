@@ -1,27 +1,103 @@
 'use client';
-import {useState} from 'react';
-import Link from 'next/link';
-import {ArrowLeft,Download,Search} from 'lucide-react';
-import {Card} from '@/components/ui/card';
-import {Button} from '@/components/ui/button';
-import {Header} from '@/components/navigation/header';
-import {workspaces,filterRows,groupTotals,formatValue,exportRows} from '@/lib/workspaces.mjs';
-const size=8;
-export function WorkspaceDashboard({slug}:{slug:string}){
- const model=workspaces[slug];
- const [query,setQuery]=useState('');
- const [status,setStatus]=useState('All');
- const [page,setPage]=useState(0);
- const [ascending,setAscending]=useState(true);
- const [sort,setSort]=useState('id');
- const [menu,setMenu]=useState(false);
- const filtered=filterRows(model.rows,query,model.status,status);
- const rows=[...filtered].sort((a,b)=>{const x=a[sort],y=b[sort];return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y)))*(ascending?1:-1)});
- const groups=groupTotals(filtered,model.group,model.measure);
- const max=Math.max(1,...groups.map(g=>g.value));
- const pages=Math.max(1,Math.ceil(rows.length/size));
- const p=Math.min(page,pages-1);
- const statuses=[...new Set(model.rows.map(r=>String(r[model.status])))].sort();
- function download(){const url=URL.createObjectURL(new Blob([exportRows(rows,model.columns)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=slug+'-demo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
- return <><Header onMenu={()=>setMenu(v=>!v)} section={model.title}/>{menu&&<nav className="toolkit-mobile-nav" aria-label="Toolkit navigation"><Link href="/templates">Templates</Link><Link href="/skills">Agent Skills</Link><Link href="/">Analytics</Link></nav>}<main className="main-content"><div className="toolkit-links"><Link href="/templates"><ArrowLeft size={16}/> All templates</Link><Link href="/skills">Agent Skills</Link></div><div className="intro"><div><p className="eyebrow">WORKSPACE / SYNTHETIC DEMO</p><h1>{model.title}</h1><p>{model.description}</p></div></div><div className="kpi-grid">{model.metrics(filtered).map(m=><Card key={m.label} className="kpi"><div className="kpi-top">{m.label}</div><p className="metric-value">{m.value}</p><p className="metric-foot">{m.detail}</p></Card>)}</div><Card className="chart-panel"><div className="panel-head"><div><h2>{model.measureLabel}</h2><p>Selected records only · values shown alongside each bar</p></div></div><div className="workspace-bars">{groups.map(g=><div key={g.name} className="workspace-bar"><span>{g.name}</span><div className="workspace-bar-track" aria-hidden="true"><div style={{width:(g.value/max*100)+'%'}}/></div><strong>{formatValue(g.value,model.measureFormat)}</strong></div>)}{!groups.length&&<p>No matching records.</p>}</div></Card><Card className="orders-panel"><div className="panel-head"><div><h2>Records</h2><p>Filters update the table, metrics, chart and export together.</p></div><Button disabled={!rows.length} onClick={download}><Download size={16}/> Export CSV</Button></div><div className="table-tools"><label className="search"><Search size={17} aria-hidden/><span className="sr-only">Search records</span><input value={query} placeholder="Search records…" onChange={e=>{setQuery(e.target.value);setPage(0);}}/></label><label className="select-wrap"><span className="sr-only">Filter status</span><select value={status} onChange={e=>{setStatus(e.target.value);setPage(0);}}><option value="All">All statuses</option>{statuses.map(s=><option key={s}>{s}</option>)}</select></label></div><div className="table-scroll" tabIndex={0} role="region" aria-label="Records table"><table><thead><tr>{model.columns.map(c=><th key={c.key} scope="col" aria-sort={sort===c.key?(ascending?'ascending':'descending'):'none'}><button type="button" className="sort-heading" onClick={()=>{setAscending(sort===c.key?!ascending:true);setSort(c.key);setPage(0);}}>{c.label}{sort===c.key?(ascending?' ↑':' ↓'):''}</button></th>)}</tr></thead><tbody>{rows.slice(p*size,(p+1)*size).map(row=><tr key={row.id}>{model.columns.map(c=><td key={c.key}>{formatValue(row[c.key],c.format)}</td>)}</tr>)}{!rows.length&&<tr><td colSpan={model.columns.length} className="empty">No matching records. Clear a filter to continue.</td></tr>}</tbody></table></div><div className="table-footer"><span aria-live="polite">{rows.length} records</span><div><Button disabled={p===0} onClick={()=>setPage(p-1)}>Previous</Button><span>Page {p+1} of {pages}</span><Button disabled={p===pages-1} onClick={()=>setPage(p+1)}>Next</Button></div></div></Card><footer className="main-footer">Synthetic demo only. No live data, account mutation or production integration.</footer></main></>;
+
+import { useState } from 'react';
+import { Activity, CircleGauge, Flag, Layers3 } from 'lucide-react';
+import { BreakdownChart } from '@/components/charts/breakdown-chart';
+import { Card } from '@/components/ui/card';
+import { Badge, PageHeading, SearchField, SegmentedControl, SelectField, StatusIndicator } from '@/components/ui/kit';
+import { DataTable } from '@/components/tables/data-table';
+import type { TableColumn } from '@/lib/table.mjs';
+import { domainViews, statusTone } from '@/lib/domain-views';
+import { filterRows, groupTotals, formatValue, workspaces } from '@/lib/workspaces.mjs';
+import type { Row } from '@/lib/workspaces.mjs';
+import { WorkflowQueue } from './workflow-queue';
+
+const metricIcons = [Layers3, Activity, Flag, CircleGauge];
+
+export function WorkspaceDashboard({ slug }: { slug: string }) {
+  const model = workspaces[slug];
+  const view = domainViews[slug];
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('All');
+  const [scopeKey, setScope] = useState('all');
+  const [group, setGroup] = useState('');
+  const scope = view.scopes.find(item => item.key === scopeKey) ?? view.scopes[0];
+  const sliced = model.rows.filter(row => scope.includes(row) && (!group || row[model.group] === group));
+  const rows = filterRows(sliced, query, model.status, status);
+  const statuses = [...new Set(model.rows.map(row => String(row[model.status])))].sort();
+  const baseForCategories = filterRows(model.rows.filter(scope.includes), query, model.status, status);
+  const groups = groupTotals(baseForCategories, model.group, model.measure);
+  const analysisRows = slug === 'admin' ? rows.filter(row => row.status === 'Active')
+    : slug === 'finance' ? rows.filter(row => Number(row.balance) > 0) : rows;
+  const distribution = view.distribution;
+  const data = groupTotals(analysisRows.map(row => ({ ...row, count: 1 })), distribution.group, distribution.measure ?? 'count');
+  const ordered = distribution.order
+    ? distribution.order.map(name => data.find(row => row.name === name) ?? { name, value: 0 })
+    : data;
+  const focus = view.scopes[1];
+  const queueItems = rows.filter(focus.includes).sort((left, right) => {
+    if (slug === 'finance') return Number(right.balance) - Number(left.balance);
+    if (slug === 'ecommerce') return Number(left.stock) - Number(right.stock);
+    if (slug === 'crm') return String(left.followup).localeCompare(String(right.followup));
+    if (slug === 'logistics') return String(left.due).localeCompare(String(right.due));
+    return 0;
+  }).slice(0, 4).map(row => ({
+    id: String(row.id),
+    title: String(row[view.queue.record]),
+    detail: String(row[view.queue.detail] || 'Review follow-up'),
+    status: String(row[model.status]),
+    tone: statusTone(String(row[model.status])),
+  }));
+  const columns: TableColumn<Row>[] = model.columns.map(column => ({
+    ...column,
+    numeric: column.format !== 'text',
+    cell: row => column.key === model.status
+      ? <StatusIndicator label={String(row[column.key])} tone={statusTone(String(row[column.key]))}/>
+      : formatValue(row[column.key], column.format),
+    csv: row => column.format === 'money' ? (Number(row[column.key]) / 100).toFixed(2) : row[column.key],
+  }));
+
+  function focusRecord(id: string) {
+    setQuery(id);
+    document.getElementById('records')?.scrollIntoView({ block: 'start' });
+    document.getElementById('record-search')?.focus({ preventScroll: true });
+  }
+
+  function clear() {
+    setQuery('');
+    setStatus('All');
+    setScope('all');
+    setGroup('');
+  }
+
+  const ranking = <BreakdownChart title={model.measureLabel} description={'Select a ' + view.groupLabel.toLowerCase() + ' to filter this workspace.'} data={groups}
+    format={value => formatValue(value, model.measureFormat)} selected={group} onSelect={name => setGroup(group === name ? '' : name)}/>;
+  const summary = <BreakdownChart title={distribution.title} description={distribution.description} data={analysisRows.length ? ordered : []}
+    format={value => formatValue(value, distribution.money ? 'money' : 'number')}/>;
+  const queue = <WorkflowQueue id="domain-queue" title={view.queue.title} description={view.queue.description} items={queueItems} onSelect={focusRecord}
+    onViewAll={() => { setScope(focus.key); setQuery(''); setStatus('All'); setGroup(''); document.getElementById('records')?.scrollIntoView({ block: 'start' }); }}/>;
+
+  return <>
+    <PageHeading title={model.title} description={model.description} label={view.label} action={<Badge>Synthetic data</Badge>}/>
+    <SegmentedControl label="Workspace scope" value={scopeKey} options={view.scopes.map(item => ({ value: item.key, label: item.label }))}
+      onChange={value => { setScope(value); setGroup(''); setStatus('All'); setQuery(''); }}/>
+    <section className="kpi-grid" aria-label="Key metrics">{model.metrics(rows).map((metric, index) => {
+      const Icon = metricIcons[index];
+      return <Card key={metric.label} className="kpi"><div className="kpi-top">{metric.label}<span className="metric-icon"><Icon size={16} aria-hidden="true"/></span></div>
+        <p className="metric-value">{metric.value}</p><p className="metric-foot">{metric.detail}</p></Card>;
+    })}</section>
+    <div className={'domain-grid domain-' + view.layout}>
+      {view.layout === 'queue' ? <>{queue}{ranking}{summary}</> : view.layout === 'distribution' ? <>{summary}{ranking}{queue}</> : <>{ranking}{summary}{queue}</>}
+    </div>
+    <DataTable id="records" title={view.table} description="Filters apply to the metrics, charts and CSV export." rows={rows} columns={columns}
+      initialSort={{ key: 'id', direction: 'ascending' }} filterKey={JSON.stringify([status, query, scopeKey, group])}
+      rowKey={row => String(row.id)} filename={slug + '-demo.csv'} onClear={clear} emptyMessage="No matching records. Clear a filter to continue."
+      tools={<><SearchField id="record-search" label="Search records" value={query} onChange={event => setQuery(event.target.value)}/>
+        <SelectField label="Filter status" value={status} onChange={event => setStatus(event.target.value)}><option value="All">All statuses</option>
+          {statuses.map(value => <option key={value}>{value}</option>)}</SelectField>
+        <SelectField label={'Filter ' + view.groupLabel.toLowerCase()} value={group} onChange={event => setGroup(event.target.value)}>
+          <option value="">All {view.groupLabel.toLowerCase()} groups</option>{[...new Set(model.rows.map(row => String(row[model.group])))].sort().map(value => <option key={value}>{value}</option>)}
+        </SelectField></>}/>
+    <footer className="main-footer"><span>Open Dashboard Kit · {model.title}</span><span>Illustrative records as of 30 Nov 2026</span></footer>
+  </>;
 }

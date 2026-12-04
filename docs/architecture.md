@@ -1,9 +1,20 @@
 # Architecture
 
-Start with a single Next.js app and colocated source components, rather than a monorepo. Move stable reusable components into a package or shadcn registry when consumers need independent distribution. `components.json` provides shadcn-compatible paths, not a claim that generated components are already installed.
+Open Dashboard Kit uses a Next.js App Router application, server-rendered routes, and shared client components for workspace state and interaction.
 
-Data flows from `lib/analytics.mjs` through the analytics template into typed presentation components. The adjacent declaration file describes the JavaScript module so the same logic can be tested with the built-in Node runner and consumed by TypeScript without an extra test dependency. A selected period updates all dashboard metrics; table-specific filters only change table rows and exports. The data model is entirely synthetic and uses no network calls. Future live adapters should run on the server, validate external payloads and enforce permissions before returning data to clients.
+| Layer | Responsibilities |
+|---|---|
+| `app/` | Routes, metadata, global tokens, layout and route feedback |
+| `components/navigation/` | Workspace shell, shared navigation, command search and demo preferences |
+| `components/ui/` | Typed form, dialog, feedback, and layout components |
+| `components/charts/`, `components/tables/` | Accessible chart perspectives and the reusable table |
+| `lib/` | Fixtures, domain views, metric calculations, sort logic and CSV serialization |
+| `templates/analytics/` | Commerce dashboard and date-window orchestration |
 
-The layout uses CSS custom properties shared with Tailwind's theme. Radix Dialog supplies the mobile navigation focus trap. next-themes manages persistence; initial theme follows the system. Charts use Recharts and provide text alternatives. Native table and form elements support keyboard interaction. Accessibility conformance still requires an audit.
+The dashboard owns the data scope. Pure data functions normalize and aggregate records. Rendering components receive explicit inputs. Domain views extend the shared model with category comparisons, focused queues, and a second diagnostic chart. The analytics view keeps its date-driven KPI calculations independent of the order explorer.
 
-The canonical skill is under `skills/`; the checked-in `.claude/skills/` mirror lets Claude Code discover it without a setup step. A synchronization script and tests detect drift.
+The catalog statically renders an allowlisted set of component modules as source examples. Recharts provides chart rendering and Radix Dialog handles modal focus. next-themes persists the appearance preference. Demo search indexes the workspace routes and key workflow terms; it does not index external data.
+
+Replace fixtures with validated server-side adapters for a real deployment. Preserve unit, currency, and date definitions and enforce permissions before shaping records for the client.
+
+Eight canonical skills live under `skills/`. The project-local `.claude/skills/` copies are synchronized and checked in the test suite.

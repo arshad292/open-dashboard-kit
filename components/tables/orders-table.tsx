@@ -1,8 +1,48 @@
 'use client';
-import {useState} from 'react';
-import {ChevronLeft,ChevronRight,Download,Search} from 'lucide-react';
-import {Card} from '@/components/ui/card';
-import {Button} from '@/components/ui/button';
-import {csvOrders,filterOrders,type Order,type Sort,type Status} from '@/lib/analytics.mjs';
-const PAGE_SIZE=7;
-export function OrdersTable({orders}:{orders:Order[]}){const [query,setQuery]=useState('');const [status,setStatus]=useState<Status|'All'>('All');const [sort,setSort]=useState<Sort>('date-desc');const [page,setPage]=useState(0);const filtered=filterOrders(orders,query,status,sort);const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));const current=Math.min(page,pages-1);const visible=filtered.slice(current*PAGE_SIZE,(current+1)*PAGE_SIZE);function download(){const url=URL.createObjectURL(new Blob([csvOrders(filtered)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='open-dashboard-orders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}return <Card className="orders-panel" id="transactions"><div className="panel-head"><div><h2>Transactions</h2><p>Explore and export orders in this period.</p></div><Button onClick={download} disabled={!filtered.length}><Download size={16}/> Export CSV</Button></div><div className="table-tools"><label className="search"><Search size={17} aria-hidden/><span className="sr-only">Search orders</span><input placeholder="Search orders…" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}}/></label><label className="select-wrap"><span className="sr-only">Filter status</span><select value={status} onChange={e=>{setStatus(e.target.value as Status|'All');setPage(0);}}>{['All','Paid','Pending','Refunded'].map(s=><option key={s} value={s}>{s==='All'?'All statuses':s}</option>)}</select></label><label className="select-wrap"><span className="sr-only">Sort orders</span><select value={sort} onChange={e=>{setSort(e.target.value as Sort);setPage(0);}}><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="amount-desc">Highest amount</option><option value="amount-asc">Lowest amount</option></select></label></div><div className="table-scroll" tabIndex={0} role="region" aria-label="Transactions table"><table><thead><tr>{['Order','Customer','Date','Channel','Status','Amount'].map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{visible.map(r=><tr key={r.id}><td className="order-id">{r.id}</td><td>{r.customer}</td><td>{r.date}</td><td>{r.channel}</td><td><span className={`status status-${r.status.toLowerCase()}`}><i/>{r.status}</span></td><td className="amount">{(r.amount/100).toLocaleString('en-US',{style:'currency',currency:'USD'})}</td></tr>)}{!visible.length&&<tr><td colSpan={6} className="empty">No matching orders. Try a different search or status.</td></tr>}</tbody></table></div><div className="table-footer"><span aria-live="polite">{filtered.length?current*PAGE_SIZE+1:0}–{Math.min((current+1)*PAGE_SIZE,filtered.length)} of {filtered.length} orders</span><div><Button aria-label="Previous page" disabled={current===0} onClick={()=>setPage(current-1)}><ChevronLeft size={17}/></Button><span>Page {current+1} of {pages}</span><Button aria-label="Next page" disabled={current>=pages-1} onClick={()=>setPage(current+1)}><ChevronRight size={17}/></Button></div></div></Card>;}
+
+import { useState } from 'react';
+import { DataTable } from './data-table';
+import { SearchField, SelectField, StatusIndicator } from '@/components/ui/kit';
+import { csvOrders, filterOrders } from '@/lib/analytics.mjs';
+import type { Order, Status } from '@/lib/analytics.mjs';
+import type { TableColumn, TableSort } from '@/lib/table.mjs';
+
+const columns: TableColumn<Order>[] = [
+  { key: 'id', label: 'Order', cell: row => <strong className="order-id">{row.id}</strong> },
+  { key: 'customer', label: 'Customer' },
+  { key: 'date', label: 'Date' },
+  { key: 'channel', label: 'Channel' },
+  { key: 'status', label: 'Status', cell: row => <StatusIndicator label={row.status} tone={row.status === 'Paid' ? 'positive' : row.status === 'Pending' ? 'warning' : 'critical'}/> },
+  { key: 'amount', label: 'Amount', numeric: true, cell: row => (row.amount / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' }), csv: row => (row.amount / 100).toFixed(2) },
+];
+
+const presets: { label: string; sort: TableSort<Order> }[] = [
+  { label: 'Newest first', sort: { key: 'date', direction: 'descending' } },
+  { label: 'Oldest first', sort: { key: 'date', direction: 'ascending' } },
+  { label: 'Highest amount', sort: { key: 'amount', direction: 'descending' } },
+  { label: 'Lowest amount', sort: { key: 'amount', direction: 'ascending' } },
+];
+
+export function OrdersTable({ orders, selectedStatus, onStatusChange }: { orders: Order[]; selectedStatus?: Status | 'All'; onStatusChange?: (value: Status | 'All') => void }) {
+  const [query, setQuery] = useState('');
+  const [localStatus, setLocalStatus] = useState<Status | 'All'>('All');
+  const status = selectedStatus ?? localStatus;
+  const setStatus = onStatusChange ?? setLocalStatus;
+  const [sort, setSort] = useState(presets[0].sort);
+  const preset = presets.findIndex(item => item.sort.key === sort.key && item.sort.direction === sort.direction);
+  return <DataTable id="transactions" title="Transactions" description="Explore and export orders for the selected period."
+    rows={filterOrders(orders, query, status)} columns={columns} initialSort={presets[0].sort} sort={sort} onSortChange={setSort}
+    rowKey={row => row.id} pageSize={7} filterKey={JSON.stringify([query, status])}
+    filename="open-dashboard-orders.csv" fullExport={csvOrders}
+    emptyMessage="No matching orders. Try a different search or status."
+    onClear={() => { setQuery(''); setStatus('All'); }}
+    tools={<><SearchField label="Search orders" value={query} onChange={event => setQuery(event.target.value)}/>
+      <SelectField label="Filter status" value={status} onChange={event => setStatus(event.target.value as Status | 'All')}>
+        <option value="All">All statuses</option>{['Paid', 'Pending', 'Refunded'].map(value => <option key={value}>{value}</option>)}
+      </SelectField>
+      <SelectField label="Sort orders" value={preset} onChange={event => setSort(presets[Number(event.target.value)].sort)}>
+        {preset === -1 && <option value={-1} disabled>Custom sort</option>}
+        {presets.map((item, index) => <option key={item.label} value={index}>{item.label}</option>)}
+      </SelectField></>}
+  />;
+}
