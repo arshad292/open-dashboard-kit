@@ -111,6 +111,7 @@ test('logistics queue, table sort, column visibility and CSV match the selected 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/templates/logistics');
   await expect(page.getByRole('heading', { name: 'Exception desk' })).toBeVisible();
+  await expect(page).toHaveTitle('Logistics & freight | Open Dashboard Kit');
   await page.screenshot({ path: screenshots + '/logistics-desktop.png', fullPage: true, animations: 'disabled' });
   const search = page.getByRole('textbox', { name: 'Search records' });
   await page.locator('#domain-queue li button').first().click();
@@ -153,15 +154,19 @@ test('component examples expose real source, confirmation, and keyboard focus', 
   await example.getByText('Usage and source', { exact: true }).click();
   await example.getByRole('button', { name: 'Copy source' }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('export function ConfirmDialog');
+  const name = example.getByRole('textbox', { name: 'Preview name' });
+  await name.fill('Edited report');
   const reset = example.getByRole('button', { name: 'Reset preview' });
   await reset.click();
   let dialog = page.getByRole('dialog', { name: 'Reset preview?' });
   await dialog.getByRole('button', { name: 'Cancel' }).click();
   await expect(reset).toBeFocused();
+  await expect(name).toHaveValue('Edited report');
   await reset.click();
   dialog = page.getByRole('dialog', { name: 'Reset preview?' });
   await dialog.getByRole('button', { name: 'Reset', exact: true }).click();
   await expect(page.getByText('Preview reset', { exact: true })).toBeVisible();
+  await expect(name).toHaveValue('Sample report');
   await trigger.fill('Button');
   await expect(example.getByRole('heading', { name: 'Button', exact: true })).toBeVisible();
   await page.screenshot({ path: screenshots + '/components-desktop.png', fullPage: false, animations: 'disabled' });

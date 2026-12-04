@@ -23,6 +23,16 @@ import {
 
 const options = [{ value: 'all', label: 'All' }, { value: 'open', label: 'Open' }, { value: 'paid', label: 'Paid' }];
 
+function ConfirmationPreview() {
+  const [name, setName] = useState('Sample report');
+  const notify = useToast();
+  return <>
+    <Input label="Preview name" value={name} onChange={event => setName(event.target.value)}/>
+    <ConfirmDialog label="Reset preview" title="Reset preview?" description="The preview name returns to its sample value." confirmLabel="Reset"
+      onConfirm={() => { setName('Sample report'); notify('Preview reset'); }}/>
+  </>;
+}
+
 function Preview({ name }: { name: ComponentName }) {
   const [active, setActive] = useState(false);
   const [value, setValue] = useState('all');
@@ -50,7 +60,9 @@ function Preview({ name }: { name: ComponentName }) {
     case 'Badge': return <Badge tone="accent">Synthetic data</Badge>;
     case 'StatusIndicator': return <StatusIndicator label="Paid" tone="positive"/>;
     case 'Notice': return <Notice title="Sample data">Select a reporting period.</Notice>;
-    case 'EmptyState': return <EmptyState title="No results" action={<Button onClick={() => notify('Filters cleared')}>Clear filters</Button>}/>;
+    case 'EmptyState': return active
+      ? <><StatusIndicator label="Sample records available" tone="positive"/><Button onClick={() => setActive(false)}>Apply sample filter</Button></>
+      : <EmptyState title="No results" action={<Button onClick={() => setActive(true)}>Clear filters</Button>}/>;
     case 'ErrorState': return active ? <StatusIndicator label="Report recovered" tone="positive"/> : <ErrorState title="Could not load" description="The sample report can be retried." retry={() => setActive(true)}/>;
     case 'Skeleton': return <Skeleton className="skeleton-short"/>;
     case 'LoadingPanel': return <LoadingPanel label="Loading transactions"/>;
@@ -59,7 +71,7 @@ function Preview({ name }: { name: ComponentName }) {
     case 'Modal': return <Modal title="Record details" description="Preview a synthetic shipment." open={active} onOpenChange={setActive} trigger={<Button>Open details</Button>}>
       <DefinitionList items={[{ label: 'Shipment', value: 'SHP-018' }, { label: 'Status', value: 'In transit' }]}/>
     </Modal>;
-    case 'ConfirmDialog': return <ConfirmDialog label="Reset preview" title="Reset preview?" description="The example resets its local view." confirmLabel="Reset" onConfirm={() => notify('Preview reset')}/>;
+    case 'ConfirmDialog': return <ConfirmationPreview/>;
     case 'ToastProvider': return <Button onClick={() => notify('Report saved')}>Show notification</Button>;
     case 'KpiCard': return <KpiCard label="Paid revenue" value="$17,236" delta={12} icon={DollarSign}/>;
     case 'RevenueChart': return <RevenueChart data={[{ date: '2026-11-28', revenue: 100, orders: 2 }, { date: '2026-11-29', revenue: 84, orders: 3 }, { date: '2026-11-30', revenue: 188, orders: 4 }]}/>;
