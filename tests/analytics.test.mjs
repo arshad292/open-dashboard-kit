@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {orders,periodOrders,summarize,trend,channelBreakdown,filterOrders,csvOrders,change,endDate} from '../lib/analytics.mjs';
+const sample=[{id:'A',date:endDate,customer:'Acme',channel:'Direct',amount:10001,status:'Paid'},{id:'B',date:endDate,customer:'Acme',channel:'Social',amount:6000,status:'Pending'},{id:'C',date:'2026-11-24',customer:'Beta',channel:'Direct',amount:999,status:'Refunded'}];
+test('dataset covers 180 days, unique IDs and integer nonnegative cents',()=>{assert.equal(new Set(orders.map(r=>r.date)).size,180);assert.equal(new Set(orders.map(r=>r.id)).size,orders.length);assert.ok(orders.every(r=>Number.isInteger(r.amount)&&r.amount>=0));});
+test('seven-day period includes both boundaries',()=>{assert.equal(periodOrders(sample,7).length,3);assert.equal(periodOrders(sample,6).length,2);});
+test('all supported windows and prior windows are complete and disjoint',()=>{for(const days of [7,30,90]){const a=periodOrders(orders,days),b=periodOrders(orders,days,days);assert.equal(new Set(a.map(r=>r.date)).size,days);assert.equal(new Set(b.map(r=>r.date)).size,days);assert.ok(!a.some(r=>b.some(s=>r.id===s.id)));}});
+test('summary excludes pending/refunded revenue, deduplicates customers',()=>assert.deepEqual(summarize(sample),{revenue:10001,orders:3,customers:2,average:10001}));
+test('empty summary has safe zeroes',()=>assert.deepEqual(summarize([]),{revenue:0,orders:0,customers:0,average:0}));
+test('trend has zero-filled dates and correct paid total',()=>{const a=trend(sample,7);assert.equal(a.length,7);assert.equal(a[1].revenue,0);assert.equal(a[6].revenue,100.01);assert.equal(a[6].orders,2);});
+test('channel revenue reconciles with dashboard revenue',()=>{for(const days of [7,30,90]){const a=periodOrders(orders,days);assert.ok(Math.abs(channelBreakdown(a).reduce((s,r)=>s+r.value,0)-summarize(a).revenue/100)<1e-7);}});
+test('search is trimmed and case-insensitive and combines with status',()=>assert.deepEqual(filterOrders(sample,'  aCmE ','Paid').map(r=>r.id),['A']));
+test('sorting does not mutate input and handles empty results',()=>{assert.deepEqual(filterOrders(sample,'','All','amount-asc').map(r=>r.id),['C','B','A']);assert.deepEqual(sample.map(r=>r.id),['A','B','C']);assert.deepEqual(filterOrders(sample,'nope','All'),[]);});
+test('CSV quotes strings, preserves cents and neutralizes spreadsheet formulas',()=>{const csv=csvOrders([{...sample[0],customer:'=cmd("a,b")'}]);assert.ok(csv.includes('"\'=cmd(""a,b"")"'));assert.ok(csv.includes('"100.01"'));assert.equal(csv.split('\r\n').length,2);});
+test('relative change handles zero denominator',()=>{assert.equal(change(20,10),100);assert.equal(change(5,10),-50);assert.equal(change(0,0),null);});

@@ -1,0 +1,3 @@
+import {ArrowDownRight,ArrowUpRight,Minus,type LucideIcon} from 'lucide-react';
+import {Card} from '@/components/ui/card';
+export function KpiCard({label,value,delta,icon:Icon}:{label:string;value:string;delta:number|null;icon:LucideIcon}){const Direction=delta===null||delta===0?Minus:delta>0?ArrowUpRight:ArrowDownRight;return <Card className="kpi"><div className="kpi-top"><span>{label}</span><span className="metric-icon"><Icon size={18} aria-hidden/></span></div><p className="metric-value">{value}</p><div className="metric-foot"><span className={delta===null||delta===0?'neutral':delta>0?'positive':'negative'}><Direction size={14} aria-hidden/>{delta===null?'N/A':`${delta>0?'+':''}${delta.toFixed(1)}%`}</span><span>vs. previous period</span></div></Card>;}

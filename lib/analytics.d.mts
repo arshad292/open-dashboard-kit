@@ -1,0 +1,14 @@
+export type Status = 'Paid'|'Pending'|'Refunded';
+export type Order = {id:string;date:string;customer:string;channel:string;amount:number;status:Status};
+export type Sort = 'date-desc'|'date-asc'|'amount-desc'|'amount-asc';
+export type Summary = {revenue:number;orders:number;customers:number;average:number};
+export const channels:string[];
+export const endDate:string;
+export const orders:Order[];
+export function periodOrders(rows:Order[],days:number,offset?:number):Order[];
+export function summarize(rows:Order[]):Summary;
+export function trend(rows:Order[],days:number):{date:string;revenue:number;orders:number}[];
+export function channelBreakdown(rows:Order[]):{name:string;value:number}[];
+export function filterOrders(rows:Order[],query:string,status:Status|'All',sort?:Sort):Order[];
+export function csvOrders(rows:Order[]):string;
+export function change(current:number,previous:number):number|null;
