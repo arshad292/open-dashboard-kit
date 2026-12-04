@@ -4,7 +4,8 @@
 - [x] Analytics sample and shared data model
 - [x] Source components, tokens and initial dashboard-design skill
 - [x] Unit tests and CI configuration
-- [ ] Install dependencies, commit lockfile, verify lint/types/build and browser checks
+- [x] CI dependency installation, lint, type check and production build (initial commit)
+- [ ] Commit lockfile and verify browser checks
 - [ ] Deploy a demonstration and publish first tagged release after verification
 
 ## Component library (0.2)

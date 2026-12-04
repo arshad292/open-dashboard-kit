@@ -1,5 +1,8 @@
 # Open Dashboard Kit
 
+[![CI](https://github.com/arshad292/open-dashboard-kit/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/arshad292/open-dashboard-kit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Build business dashboards that are clear, accessible and adaptable — with or without an AI coding agent.**
 
 Open Dashboard Kit is an MIT-licensed, source-first collection of React dashboard components, working templates and portable Agent Skills. Instead of starting from an empty admin shell, developers can reuse complete workflows and transparent metric calculations, then replace the synthetic data with their own services.
@@ -29,6 +32,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). No account, API key or database is required. Data ends on November 30, 2026 by design; date windows are relative to this fixed sample date, not the current date.
 
+## Deploy a demo
+
+Import this repository into [Vercel](https://vercel.com/new) as a Next.js project, using the repository root and default build settings. Select Node.js 22.x and the `master` production branch. No environment variables are required. A public demo URL will be added here after deployment is verified.
+
 ## Quality checks
 
 ```sh
@@ -39,6 +46,8 @@ npm run build
 ```
 
 The first `npm install` creates `package-lock.json`; review and commit it. Subsequent installs should use `npm ci`. The included CI workflow supports both initial bootstrap and locked installations. See [validation notes](docs/validation.md) for checks actually performed on this initial package.
+
+For browser smoke tests and real dashboard screenshots, run `npx playwright install chromium`, then `npm run test:e2e` after the production build. CI uploads desktop light/dark and mobile screenshots as a workflow artifact when the browser tests pass. See the [Actions page](https://github.com/arshad292/open-dashboard-kit/actions) for runs and artifacts.
 
 ## Architecture
 

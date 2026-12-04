@@ -20,3 +20,21 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: npm run test:e2e
+      - name: Upload browser screenshots
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-screenshots
+          path: artifacts/screenshots/*.png
+          if-no-files-found: error
+      - name: Upload browser diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-diagnostics
+          path: test-results/
+          if-no-files-found: ignore

@@ -21,3 +21,7 @@ Reference documentation consulted:
 - https://code.claude.com/docs/en/skills
 
 The dependency families are compatible according to published documentation, but the exact resolved dependency graph must be verified by installation and the full build. No claim of production readiness is made.
+
+## GitHub Actions verification — December 4, 2026
+
+[Run 47388547109](https://github.com/arshad292/open-dashboard-kit/actions/runs/47388547109), commit `120fce0`: dependency installation, unit tests, ESLint, full TypeScript checking, and Next.js production build all completed successfully. This supersedes the initial local install/build blocker for that commit. The lockfile was not committed; browser checks, deployment and screenshot verification remain pending. A new CI browser suite has been added but must pass before claiming browser verification.
