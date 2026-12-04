@@ -25,3 +25,7 @@ The dependency families are compatible according to published documentation, but
 ## GitHub Actions verification — December 4, 2026
 
 [Run 47388547109](https://github.com/arshad292/open-dashboard-kit/actions/runs/47388547109), commit `120fce0`: dependency installation, unit tests, ESLint, full TypeScript checking, and Next.js production build all completed successfully. This supersedes the initial local install/build blocker for that commit. The lockfile was not committed; browser checks, deployment and screenshot verification remain pending. A new CI browser suite has been added but must pass before claiming browser verification.
+
+## Browser verification — December 4, 2026
+
+[Run 47388967372](https://github.com/arshad292/open-dashboard-kit/actions/runs/47388967372), commit `9bda16e`: all dependency, unit, lint, typecheck, production build and Playwright smoke-test steps passed. The desktop test exercises the date filter, search, status filter, CSV download and dark theme persistence; the mobile test exercises navigation, Escape, focus restoration and horizontal overflow. CI successfully uploaded the `dashboard-screenshots` artifact (desktop light, desktop dark and mobile light). This is browser smoke coverage, not a complete accessibility audit or a live deployment check. Lockfile, manual visual review, live deployment and release remain pending.

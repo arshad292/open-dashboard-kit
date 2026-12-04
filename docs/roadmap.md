@@ -5,7 +5,8 @@
 - [x] Source components, tokens and initial dashboard-design skill
 - [x] Unit tests and CI configuration
 - [x] CI dependency installation, lint, type check and production build (initial commit)
-- [ ] Commit lockfile and verify browser checks
+- [x] Browser smoke checks and screenshot artifact (commit `9bda16e`)
+- [ ] Commit lockfile
 - [ ] Deploy a demonstration and publish first tagged release after verification
 
 ## Component library (0.2)

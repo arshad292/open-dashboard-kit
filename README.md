@@ -19,6 +19,10 @@ Open Dashboard Kit is an MIT-licensed, source-first collection of React dashboar
 - Reusable source components, shared CSS design tokens and a mobile navigation dialog.
 - A portable dashboard-design Agent Skill and project-local Claude Code installation.
 
+## Dashboard screenshots
+
+Actual browser screenshots (desktop light, desktop dark and mobile light) were captured by the passing [browser CI run](https://github.com/arshad292/open-dashboard-kit/actions/runs/47388967372). Download the [dashboard-screenshots artifact](https://github.com/arshad292/open-dashboard-kit/actions/runs/47388967372/artifacts/15868573249) while it is available (GitHub sign-in may be required). For future captures, see the latest [CI runs](https://github.com/arshad292/open-dashboard-kit/actions).
+
 ## Get started
 
 Install Node.js 22 or newer and npm. From your terminal:
