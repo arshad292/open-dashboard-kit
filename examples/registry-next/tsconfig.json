@@ -1,0 +1,5 @@
+{
+  "compilerOptions": { "target": "ES2022", "lib": ["DOM", "ES2022"], "allowJs": true, "jsx": "react-jsx", "module": "esnext", "moduleResolution": "bundler", "strict": true, "skipLibCheck": true, "noEmit": true, "paths": { "@/*": ["./*"] } },
+  "include": ["**/*.ts", "**/*.tsx", "**/*.mts"],
+  "exclude": ["node_modules"]
+}

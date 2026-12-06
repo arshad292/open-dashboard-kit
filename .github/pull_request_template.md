@@ -1,9 +1,13 @@
-## Problem and solution
+## Change and rationale
 
-## Tests and evidence
-- [ ] Relevant unit tests
-- [ ] Lint and typecheck
-- [ ] Production build
-- [ ] Desktop/mobile and theme checks, if applicable
+Describe the user workflow or maintainer problem this change addresses.
 
-## Limitations or follow-up work
+## Verification
+
+- Commands actually run:
+- Browser, viewport, or independent example tested:
+- Tests or checks still needed:
+
+## Compatibility
+
+Describe changes to public exports, registry files, skill mirrors, or deployment behavior. Attach browser evidence for interface changes and link a related issue when one exists.

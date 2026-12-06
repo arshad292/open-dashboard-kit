@@ -1,0 +1,68 @@
+type Section = { title: string; text: string; code?: string };
+type Guide = { title: string; intro: string; sections: Section[] };
+const entries = {
+  installation: {
+    title: 'Install Open Dashboard Kit',
+    intro: 'Choose a versioned npm tarball for imports or install source files with shadcn.',
+    sections: [
+      { title: 'Install the release asset', text: 'Download the .tgz from the GitHub release and install it from the root of your React 19 project. the npm package is awaiting registry publication.', code: 'npm install ./open-dashboard-kit-0.3.0.tgz\nnpm exec -- odk list' },
+      { title: 'Build the archive from source', text: 'Use Node.js 22 or later. Run these commands in the toolkit checkout, then install the resulting tarball in your existing application.', code: 'npm ci\nnpm run build:distribution\nnpm pack ./packages/dashboard-kit' },
+      { title: 'Install source with shadcn', text: 'Use shadcn 4.24.1 in your project. The registry writes into odk/ and declares the minimum runtime dependencies for each item.', code: 'npx shadcn@4.24.1 add https://open-dashboard-kit.vercel.app/r/odk-data-table.json' },
+      { title: 'Add a full dashboard', text: 'Import the installed default component from odk/templates/logistics. Replace logistics with another template name to install a different domain example.', code: 'npx shadcn@4.24.1 add https://open-dashboard-kit.vercel.app/r/odk-logistics.json' },
+    ],
+  },
+  quickstart: {
+    title: 'Build a support queue',
+    intro: 'Start with a typed table and synthetic data. Add filters and confirm that the CSV follows the selected scope.',
+    sections: [
+      { title: 'Import components and styles', text: 'Import the stylesheet once in your application entry. Apply the odk class to your document body so portals also receive the styles. In Next.js, wrap interactive imports in a client component when passing callbacks.', code: "import { DataTable, ToastProvider } from 'open-dashboard-kit';\nimport type { TableColumn } from 'open-dashboard-kit';\nimport 'open-dashboard-kit/styles.css';" },
+      { title: 'Define records and columns', text: 'Use stable row keys, pass visible and authorized input rows, and keep internal numeric values separate from cell formatters.', code: "type Ticket = { id: string; subject: string };\nconst rows: Ticket[] = [{ id: 'SUP-10', subject: 'Confirm invoice' }];\nconst columns: TableColumn<Ticket>[] = [\n  { key: 'id', label: 'Ticket' },\n  { key: 'subject', label: 'Subject' },\n];\n\n<ToastProvider>\n  <DataTable title=\"Open tickets\" rows={rows} columns={columns}\n    initialSort={{ key: 'id', direction: 'ascending' }}\n    rowKey={row => row.id} filename=\"tickets.csv\" />\n</ToastProvider>" },
+      { title: 'Connect filters', text: 'Keep query and status in parent state. Pass the filtered records and a filterKey that changes when filters change. Verify empty results, pagination reset, and CSV content.' },
+      { title: 'Start from a template', text: 'Use the packaged analytics template or select one of six domain workspaces. The fixtures are included and require no credentials.', code: "import { AnalyticsDashboard, DomainDashboard } from 'open-dashboard-kit/templates';\n\n<AnalyticsDashboard />\n<DomainDashboard domain=\"finance\" />" },
+    ],
+  },
+  api: {
+    title: 'Component APIs',
+    intro: 'Public import paths, types, and common patterns. Browse the interactive component catalog to inspect exact source.',
+    sections: [
+      { title: 'Core entry', text: 'Use open-dashboard-kit for Button, Card, Input, SelectField, SearchField, Checkbox, Badge, StatusIndicator, PageHeading, DataTable, dialogs, and feedback. TypeScript derives HTML input and button props from native elements.', code: "import { Button, DataTable, StatusIndicator } from 'open-dashboard-kit';\nimport type { TableColumn, TableSort, TableProps, Tone } from 'open-dashboard-kit';" },
+      { title: 'DataTable<Row>', text: 'Required inputs are rows, columns, rowKey, title, filename, and initialSort. Pass sort with onSortChange for controlled sorting, filterKey to reset pagination, tools for filters, and pageSize to set a fixed page size. A column can provide cell and csv formatters. The export includes all supplied rows in sort order for the visible columns.' },
+      { title: 'Chart entry', text: 'Use BreakdownChart for named groups and numeric values. The optional onSelect and selected values connect it to your filter. RevenueChart takes chronological ISO dates, daily USD revenue values, and order counts. ChannelChart takes channel names and USD values.', code: "import { BreakdownChart, RevenueChart, ChannelChart } from 'open-dashboard-kit/charts';\nimport type { BreakdownPoint } from 'open-dashboard-kit/charts';" },
+      { title: 'Templates and React boundaries', text: 'DomainDashboard supports logistics, crm, ecommerce, finance, projects, and admin. Dashboard components are client entries. Keep confidential data retrieval in the server and pass display-safe records to the client.' },
+      { title: 'Dialogs and toast', text: 'Modal accepts controlled open state, a title, a description, and an optional trigger and initial focus ref. ConfirmDialog runs onConfirm only after confirmation. Add ToastProvider before calling useToast. Host applications own permissions, asynchronous operations, and recovery.' },
+    ],
+  },
+  customization: {
+    title: 'Customize the toolkit',
+    intro: 'Keep installation paths, dashboard data contracts, and visual tokens independent.',
+    sections: [
+      { title: 'Override tokens', text: 'Import the kit stylesheet before your overrides. A dark class on the body or a parent switches theme tokens. Use the same domain statuses and labels in both themes.', code: '.odk {\n  --primary: #195a78;\n  --primary-foreground: #fff;\n  --radius: 12px;\n}\n.dark .odk, .odk.dark {\n  --primary: #8bd4f0;\n  --primary-foreground: #14212a;\n}' },
+      { title: 'Semantic token roles', text: 'Use --background and --foreground for the page, --card and --border for surfaces, --muted-foreground for secondary text, --ring for focus, and --chart-1 through --chart-4 for data. Use --good, --warning, and --bad with a visible status label.' },
+      { title: 'Bring your own data', text: 'Validate incoming records, limit them to the authorized scope, and pass sanitized display fields. Keep money in integer minor units and dates in an explicit timezone. Compare chart totals and the CSV to the same underlying scope.' },
+      { title: 'Customize source installs', text: 'Install into a clean branch, review the resulting files, and commit customizations. Source files live under odk/. The bundled CLI refuses to overwrite local edits.' },
+    ],
+  },
+  agents: {
+    title: 'Install Agent Skills',
+    intro: 'The eight skills pair short instructions with worked references and release checklists.',
+    sections: [
+      { title: 'Claude Code', text: 'Run the installer from your project root. It copies the full directory, including references, into .claude/skills/. Start Claude Code in the project and invoke a skill by name.', code: 'npm exec -- odk skills dashboard-design logistics-dashboard\n# In Claude Code: /dashboard-design' },
+      { title: 'Other compatible agents', text: 'The portable installer stages skills in .agents/skills/. Use your own client’s documented search path and copy entire directories if it expects a different location.', code: 'npm exec -- odk skills all --agent portable' },
+      { title: 'Manual installation', text: 'Copy a complete skills/<name>/ directory from the repository. Keep SKILL.md and its relative references together. Start with dashboard-design and add a domain or QA skill when the task calls for it.' },
+      { title: 'Verify the skill set', text: 'Run npm test to validate YAML, folder names, reference paths, and the Claude mirrors. The Agent Skills specification recommends skills-ref validate for independent structural validation.', code: 'skills-ref validate ./skills/dashboard-design' },
+    ],
+  },
+  troubleshooting: {
+    title: 'Troubleshoot an installation',
+    intro: 'Work through runtime, file layout, and framework boundaries before changing the toolkit.',
+    sections: [
+      { title: 'npm returns 404', text: 'The package is distributed as a GitHub release tarball. Install the local asset or build one from a checkout. Check the current release rather than assuming npm publication.' },
+      { title: 'A component looks unstyled', text: 'Import the package stylesheet or odk/styles.css and check the odk class on the body. Apply theme classes at document level. Inspect whether host CSS overrides native button or table styles.' },
+      { title: 'A Next.js import rejects a callback', text: 'A Server Component cannot pass ordinary functions across the React client boundary. Build interactive columns and callback handlers inside a client wrapper.' },
+      { title: 'The installer refuses an existing file', text: 'Use --dry-run and review the path. Compare the release source and preserve custom changes when merging. The installer rejects modified files, symlinks in destination paths, and unrecognized items.' },
+      { title: 'A skill does not load', text: 'Match the folder name to the skill name and include SKILL.md and its references. Check your agent’s project skill directory, launch location, and trust settings.' },
+    ],
+  },
+} satisfies Record<string, Guide>;
+
+export const handbook: Record<string, Guide> = entries;

@@ -1,32 +1,34 @@
 ---
 name: design-system
-description: Build or extend dashboard design tokens, themes, component primitives and reusable React APIs. Use when adding components, branding, dark mode or normalizing design inconsistencies.
+description: "Create reusable React components and semantic dashboard tokens. Use for component APIs, variants, theming, dark mode, token migrations and design system reviews."
 license: MIT
 metadata:
   author: open-dashboard-kit
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Design System
 
 ## Workflow
 
-1. Inspect the existing project, user requirements and data contracts. Preserve existing working behavior.
-2. Inventory existing CSS variables and component APIs before introducing tokens. Separate semantic roles from raw palette values. Define background, surface, text, muted text, border, focus, status and chart roles; define both light and dark values.
-3. Keep sizing and spacing consistent with an existing rhythm. Use composition rather than duplicated component variants. Provide typed props, sensible defaults, disabled and focus states. Preserve token backwards compatibility or document migrations.
-4. Implement the smallest complete solution using existing primitives. Add tests that exercise the actual user workflow.
-5. Check both themes, focus contrast, disabled semantics, narrow layouts, no hardcoded duplicate palette values, and a documented example for each exported primitive.
+1. Inspect the existing routes, data model, UI primitives, and tests. Identify the user decision and preserve current working behavior.
+2. Use a StatusIndicator with a label and a semantic tone. Allow neutral, positive, warning, critical, and accent tones. Preserve business labels and export raw status text.
+3. Validate the edge cases below in the existing setup. Run the appropriate unit and browser checks and record the evidence.
+4. Use the [implementation reference](references/implementation.md) when writing or reviewing the workflow. Keep permissions, mutations, deployment, and secrets in the host application's authorized boundaries.
 
-## Example
+## Example · Add an overdue status indicator
 
-A status indicator accepts a semantic status and label; it uses status tokens plus text, not a hardcoded red/green color. A Card accepts content and className without imposing domain-specific layout.
+Finance needs consistent status text across a queue, table, and export. Use a StatusIndicator with a label and a semantic tone. Allow neutral, positive, warning, critical, and accent tones. Preserve business labels and export raw status text.
 
-## Quality gate
+## Edge cases
 
-- [ ] Requirements, assumptions and data definitions are explicit.
-- [ ] Implemented behavior matches the requested workflow.
-- [ ] Relevant edge cases and regression tests are covered.
-- [ ] Accessibility and responsive checks are recorded where relevant.
-- [ ] Actual test results and unresolved limitations are reported; do not invent evidence.
+Try long translated labels, forced colors, both themes, and disabled focus behavior.
 
-Use the project's dashboard-design skill for overall page architecture. Do not push, deploy or change permissions without authorization.
+## Quality checklist
+
+- [ ] Interactive controls have a visible focus indicator.
+- [ ] Shared styles stay scoped to the consumer's dashboard.
+- [ ] A change to tokens is checked in both themes.
+- [ ] Report exact checks and any uncovered paths.
+
+See the [worked example](references/implementation.md) for implementation decisions and acceptance criteria.

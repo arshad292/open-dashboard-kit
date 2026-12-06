@@ -1,32 +1,34 @@
 ---
 name: dashboard-code-review
-description: Review dashboard code for correctness, accessibility, security, maintainability and regressions. Use for PR review, release review, bug triage and test planning.
+description: "Review dashboard code for correctness, regressions, accessibility, performance, dependency security and maintainability. Use for PR review, release checks, fixture and CSV validation."
 license: MIT
 metadata:
   author: open-dashboard-kit
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Dashboard Code Review
 
 ## Workflow
 
-1. Inspect the existing project, user requirements and data contracts. Preserve existing working behavior.
-2. Read the diff, surrounding code, tests, and requirements. Reproduce defects when feasible. Prioritize incorrect data, security, broken interactions, accessibility and regressions over stylistic preferences.
-3. Verify filters, sorting, pagination and exports operate on the intended records. Check server authorization, untrusted input validation, CSV formula injection, timezone boundaries, theme hydration, dependency changes and test evidence. Separate confirmed findings from hypotheses.
-4. Implement the smallest complete solution using existing primitives. Add tests that exercise the actual user workflow.
-5. Report findings by severity with file references and reproducible examples. Run available tests and name blockers. Do not claim a build passed without evidence.
+1. Inspect the existing routes, data model, UI primitives, and tests. Identify the user decision and preserve current working behavior.
+2. Trace scope through filter, sort, pagination and export. Assert exported rows match all selected records across pages, in order, with visible columns only. Inspect generated CSV bytes.
+3. Validate the edge cases below in the existing setup. Run the appropriate unit and browser checks and record the evidence.
+4. Use the [implementation reference](references/implementation.md) when writing or reviewing the workflow. Keep permissions, mutations, deployment, and secrets in the host application's authorized boundaries.
 
-## Example
+## Example · Review a CSV export change
 
-A CSV export that includes all records instead of filtered records is a correctness bug. A chart that counts pending orders as paid revenue is a high-priority reporting defect. Identify file, behavior, impact and minimal remediation.
+A regression exports all records even after selecting a status and hiding a column. Trace scope through filter, sort, pagination and export. Assert exported rows match all selected records across pages, in order, with visible columns only. Inspect generated CSV bytes.
 
-## Quality gate
+## Edge cases
 
-- [ ] Requirements, assumptions and data definitions are explicit.
-- [ ] Implemented behavior matches the requested workflow.
-- [ ] Relevant edge cases and regression tests are covered.
-- [ ] Accessibility and responsive checks are recorded where relevant.
-- [ ] Actual test results and unresolved limitations are reported; do not invent evidence.
+Try an empty result, a formula-like cell with leading whitespace, a quoted multiline customer, and a negative numeric value.
 
-Use the project's dashboard-design skill for overall page architecture. Do not push, deploy or change permissions without authorization.
+## Quality checklist
+
+- [ ] Adversarial source data stays inert in CSV.
+- [ ] The installed tarball resolves runtime and type exports.
+- [ ] Every release claim points to a reproducible check.
+- [ ] Report exact checks and any uncovered paths.
+
+See the [worked example](references/implementation.md) for implementation decisions and acceptance criteria.

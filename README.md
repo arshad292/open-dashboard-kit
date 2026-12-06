@@ -3,20 +3,32 @@
 [![CI](https://github.com/arshad292/open-dashboard-kit/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/arshad292/open-dashboard-kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Open Dashboard Kit is an MIT-licensed, source-first toolkit for building dashboards with Next.js and React. It includes seven working templates, a browsable library of 37 reusable components, and eight portable Agent Skills.
+Open Dashboard Kit is a React dashboard toolkit with seven synthetic workspaces, 37 interactive component examples, a source registry, and eight portable Agent Skills.
 
-**Live demo** · [Open Dashboard Kit](https://open-dashboard-kit.vercel.app/)
+[Live demo](https://open-dashboard-kit.vercel.app/) · [Documentation](https://open-dashboard-kit.vercel.app/docs) · [Component catalog](https://open-dashboard-kit.vercel.app/components) · [GitHub releases](https://github.com/arshad292/open-dashboard-kit/releases)
 
-| Explore | What you'll find |
-|---|---|
-| [Analytics](https://open-dashboard-kit.vercel.app/) | Paid revenue, period comparisons, channel mix, and an order explorer |
-| [Templates](https://open-dashboard-kit.vercel.app/templates) | Logistics, CRM, e-commerce, finance, projects, and admin workflows |
-| [Components](https://open-dashboard-kit.vercel.app/components) | Live previews, usage snippets, and copyable source |
-| [Agent Skills](https://open-dashboard-kit.vercel.app/skills) | Design, architecture, accessibility, responsive layout, review, and logistics guidance |
+## Install into your project
 
-## Get started
+Use Node.js 22 or later and React 19. Download the package archive from [GitHub releases](https://github.com/arshad292/open-dashboard-kit/releases) or build it locally using the commands below.
 
-Install Node.js 22 or newer and npm, then run:
+```sh
+npm install ./open-dashboard-kit-0.3.0.tgz
+npm exec -- odk list
+npm exec -- odk skills dashboard-design
+```
+
+Import components from `open-dashboard-kit`, charts from `open-dashboard-kit/charts`, or dashboards from `open-dashboard-kit/templates`. Import `open-dashboard-kit/styles.css` once and apply the `odk` class to your document body. See the [quick start](https://open-dashboard-kit.vercel.app/docs/quickstart) and [public API](https://open-dashboard-kit.vercel.app/docs/api).
+
+For source installation in a React project:
+
+```sh
+npx shadcn@4.24.1 add https://open-dashboard-kit.vercel.app/r/odk-button.json
+npx shadcn@4.24.1 add https://open-dashboard-kit.vercel.app/r/odk-logistics.json
+```
+
+The [registry index](https://open-dashboard-kit.vercel.app/r/registry.json) lists all 15 items. To install without shadcn, use `npm exec -- odk add odk-button odk-data-table`. The bundled CLI provides a dry run, refuses to overwrite local edits, and prints the runtime dependencies to install.
+
+## Run or build from source
 
 ```sh
 git clone https://github.com/arshad292/open-dashboard-kit.git
@@ -25,20 +37,22 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The sample data is synthetic and uses November 30, 2026 as its reference date. The demo requires no environment variables, account, API key, or database.
+Open [localhost:3000](http://localhost:3000). All data is fictional, using November 30, 2026 as the reference date. The demo requires no account, API key, or database.
 
-## What the kit supports
+To create a local archive:
 
-- Shared workspace shell with a collapsible sidebar, active links, breadcrumbs, and a mobile drawer.
-- A global search and command palette with Ctrl+K or Cmd+K and arrow-key navigation.
-- Demo notifications, profile preferences, and persisted light, dark, or system appearance.
-- Tables with sorting, filters, pagination, column visibility, and CSV export across the filtered result set.
-- Reusable dialogs, confirmations, toast feedback, status indicators, loading, empty, and error states.
-- Domain action queues and charts tied to the sample records, plus the original 7-, 30-, and 90-day analytics windows.
+```sh
+npm run build:distribution
+npm pack ./packages/dashboard-kit
+```
 
-See [template definitions](docs/templates.md), [metric definitions](docs/metrics.md), [component APIs](docs/components.md), and [architecture](docs/architecture.md).
+[Examples](examples/) show package use in React and a registry-installed Next.js dashboard. [Architecture](docs/architecture.md), [template metrics](docs/templates.md), and [validation](docs/validation.md) explain design and testing.
 
-## Validate and capture screenshots
+## Use the eight Agent Skills
+
+Run `npm exec -- odk skills all` to install the full set into `.claude/skills/`, or add `--agent portable` to stage it in `.agents/skills/`. For other locations, copy whole skill folders with their references and follow your agent's documented project configuration. See the [agent guide](https://open-dashboard-kit.vercel.app/docs/agents).
+
+## Quality checks
 
 ```sh
 npm test
@@ -47,22 +61,9 @@ npm run typecheck
 npm run build
 npx playwright install chromium
 npm run test:e2e
+npm run test:integration
 ```
 
-Browser tests save real desktop light/dark, mobile, logistics, and component showcase screenshots to `artifacts/screenshots/`. The [GitHub Actions runs](https://github.com/arshad292/open-dashboard-kit/actions) publish them in the `dashboard-screenshots` artifact. See [validation](docs/validation.md) for coverage and release checks.
+[GitHub Actions](https://github.com/arshad292/open-dashboard-kit/actions) reports results and uploads the verified package and dashboard screenshots. [Contribute](CONTRIBUTING.md), review the [roadmap](docs/roadmap.md), or see the [changelog](CHANGELOG.md) and [security policy](SECURITY.md).
 
-## Reuse and deploy
-
-Copy a component with its imports and semantic CSS variables. Use [the components catalog](https://open-dashboard-kit.vercel.app/components) to inspect the source, or read the [source integration guide](docs/components.md).
-
-For a hosted demo, choose Next.js, the repository root, and Node.js 22.x in Vercel. The default production branch is `master`. Vercel builds from the checked-in lockfile. For real data, validate API payloads and authorize requests on the server. The demo profile and notifications model local UI behavior.
-
-## Use with Claude Code
-
-Start Claude Code from the repository root and run `/dashboard-design Build an inventory dashboard using the existing components`. Other Agent Skills-compatible tools can load the appropriate directory from `skills/`, including its references. Edit canonical skills first, run `npm run skills:sync`, and commit the mirrors. See [skill documentation](docs/skills.md).
-
-## Contributing
-
-See the [roadmap](docs/roadmap.md), [changelog](CHANGELOG.md), [contribution guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), and [security policy](SECURITY.md). Report reproducible workflow or accessibility issues with the template, viewport, and steps.
-
-[MIT license](LICENSE). Third-party dependencies retain their respective licenses.
+[MIT license](LICENSE). Dependencies retain their respective licenses.

@@ -1,23 +1,22 @@
 # Roadmap
 
-## Dashboard toolkit
+## Available
 
-- [x] Seven synthetic templates, including domain-specific queues and charts
-- [x] Eight portable Agent Skills with synchronized Claude Code copies
-- [x] Responsive shell, command search, and light/dark appearance
-- [x] Generalized tables, reusable state components, and interactive component catalog
-- [x] Checked-in dependency lockfile and reproducible build instructions
-- [x] Browser regression tests and screenshot capture
+- Seven synthetic dashboards and a 37-component showcase
+- Typed React package archive, shadcn registry, and offline installer
+- Installation, customization, troubleshooting, API, and agent documentation
+- Independent React and Next.js integration examples
+- Eight documented Agent Skills, canonical mirrors, and compatibility checks
+- Locked application dependencies and a gated GitHub release workflow
 
-## Distribution and accessibility
+## Distribution
 
-- [ ] Evaluate a source registry or installable component package and pick a versioning policy
-- [ ] Complete a navigation and chart review with assistive technologies and multiple browser engines
-- [ ] Add small adapter examples for validated APIs and server-side authorization
-- [ ] Publish a tagged release after maintainer review
+- Configure authorized npm publishing and verify registry installation after a maintainer publishes the validated archive.
+- Link Vercel's GitHub App to this repository for automatic deployment when its project permissions allow access.
+- Document a registry compatibility policy before adding third-party contributions.
 
-## Deployment and maintenance
+## Accessibility and integration
 
-- [ ] Link the GitHub repository to the existing Vercel project for automatic releases
-- [ ] Gather feedback on reusable APIs and the domain workflows
-- [ ] Prioritize integrations and changes using reproducible issues and documented downstream use
+- Run keyboard and screen-reader walkthroughs across Safari, Chrome, and Firefox with the responsive layouts.
+- Add a validated server adapter example once feedback identifies a useful data provider.
+- Gather workflow feedback through reproducible issues and document public adoption when independently evidenced.

@@ -17,7 +17,7 @@ function SidebarContent({ onNavigate, collapsed = false }: { onNavigate?: () => 
   const pathname = usePathname();
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => '');
   const links = (items: typeof dashboardRoutes) => items.map(({ href, label, icon: Icon }) => {
-    const current = href.includes('#') ? pathname + hash === href : pathname === href;
+    const current = href.includes('#') ? pathname + hash === href : pathname === href || (href === '/docs' && pathname.startsWith('/docs/'));
     return <Link className="nav-link" title={collapsed ? label : undefined} href={href} key={href} aria-label={label} aria-current={current ? (href.includes('#') ? 'location' : 'page') : undefined} onClick={onNavigate}>
       <Icon size={18} strokeWidth={1.8} aria-hidden="true"/><span className="nav-text">{label}</span>
     </Link>;

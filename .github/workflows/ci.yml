@@ -3,45 +3,94 @@ on:
   push:
     branches: [master, main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      publish_github_release:
+        description: Publish a GitHub release after validation
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          cache: npm
+      - run: npm ci
       - run: npm test
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Browser smoke tests
+      - name: Website browser tests
         run: npm run test:e2e
-      - name: Upload browser screenshots
-        if: success()
-        uses: actions/upload-artifact@v4
+      - name: Validate the npm archive and registry in independent apps
+        run: npm run test:integration
+        env:
+          ODK_PACKAGE_OUT: artifacts/release
+      - name: Checksum the tested tarball
+        working-directory: artifacts/release
+        run: sha256sum ./*.tgz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-release-candidate
+          path: artifacts/release/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
         with:
           name: dashboard-screenshots
           path: artifacts/screenshots/*.png
           if-no-files-found: error
-      - name: Upload browser diagnostics
+      - uses: actions/upload-artifact@v4
         if: failure()
-        uses: actions/upload-artifact@v4
         with:
           name: browser-diagnostics
           path: test-results/
           if-no-files-found: ignore
-      - name: Upload resolved dependency lockfile
-        if: success()
-        uses: actions/upload-artifact@v4
+  release:
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      ((github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.publish_github_release))
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: github-release
+    steps:
+      - uses: actions/checkout@v4
         with:
-          name: dependency-lockfile
-          path: package-lock.json
-          if-no-files-found: error
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-release-candidate
+          path: artifacts/release
+      - name: Publish the verified GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p 'require("./packages/dashboard-kit/package.json").version')"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          archive="artifacts/release/open-dashboard-kit-$version.tgz"
+          notes="releases/$tag.md"
+          test -f "$archive"
+          test -s "$notes"
+          (cd artifacts/release && sha256sum --check SHA256SUMS)
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
+            exit 0
+          fi
+          gh release create "$tag" "$archive" artifacts/release/SHA256SUMS --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Open Dashboard Kit $tag" --notes-file "$notes"

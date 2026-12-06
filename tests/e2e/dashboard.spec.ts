@@ -185,3 +185,19 @@ test('360px and tablet pages contain wide tables without viewport overflow', asy
   await page.goto('/templates/logistics');
   await page.screenshot({ path: screenshots + '/logistics-mobile.png', fullPage: true, animations: 'disabled' });
 });
+
+test('documentation, source registry and responsive quick start', async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/docs');
+  await expect(page.getByRole('heading', { name: 'Build with Open Dashboard Kit' })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Documentation', exact: true }).getByRole('link', { name: 'Build a support queue' }).click();
+  await expect(page).toHaveURL(/\/docs\/quickstart$/);
+  await expect(page.getByRole('heading', { name: 'Define records and columns' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const response = await request.get('/r/registry.json');
+  expect(response.ok()).toBeTruthy();
+  expect((await response.json()).items).toHaveLength(15);
+  const item = await request.get('/r/odk-logistics.json');
+  expect((await item.json()).files.some((file: { target: string; content: string }) =>
+    file.target === '~/odk/templates/logistics.tsx' && file.content.includes('slug="logistics"'))).toBeTruthy();
+});

@@ -1,6 +1,6 @@
 {
-  "name": "open-dashboard-kit",
-  "version": "0.2.0",
+  "name": "open-dashboard-kit-site",
+  "version": "0.3.0",
   "private": true,
   "license": "MIT",
   "description": "Reusable dashboard templates and agent skills for React developers.",
@@ -19,30 +19,35 @@
     "test": "node --test tests/*.test.mjs",
     "lint": "eslint .",
     "skills:sync": "node scripts/sync-skills.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:distribution": "node scripts/build-distribution.mjs",
+    "prebuild": "npm run build:distribution",
+    "predev": "npm run build:distribution",
+    "test:integration": "node scripts/verify-distribution.mjs"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
     "next": "^16.5.0",
+    "next-themes": "^0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-is": "19.3.1",
     "recharts": "^3.0.0",
-    "lucide-react": "^0.468.0",
-    "next-themes": "^0.4.6",
-    "@radix-ui/react-dialog": "^1.1.0",
-    "clsx": "^2.1.1",
     "tailwind-merge": "^3.0.0"
   },
   "devDependencies": {
-    "typescript": "^5.9.0",
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "tailwindcss": "^4.3.5",
-    "@tailwindcss/postcss": "^4.3.5",
-    "postcss": "^8.5.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.5.0",
-    "@playwright/test": "1.65.2"
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.0",
+    "yaml": "^2.9.1"
   }
 }

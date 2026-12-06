@@ -54,7 +54,7 @@ export function Header({ onMenu }: { onMenu: () => void }) {
   const queryTerms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = routes.filter(route => queryTerms.every(term => (route.label + ' ' + route.keywords).toLowerCase().includes(term)));
   const dashboard = dashboardRoutes.find(route => route.href === pathname);
-  const toolkit = toolkitRoutes.find(route => route.href === pathname);
+  const toolkit = toolkitRoutes.find(route => route.href === pathname || pathname.startsWith(route.href + '/'));
   const crumbs = pathname === '/'
     ? [{ label: 'Workspace' }, { label: 'Analytics' }]
     : [{ label: 'Workspace', href: '/' }, ...(dashboard ? [{ label: 'Templates', href: '/templates' }] : []), { label: dashboard?.label ?? toolkit?.label ?? 'Page' }];

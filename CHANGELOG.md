@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — Package and integration release
+
+- Build typed React ESM exports, standalone CSS, typed dashboard templates, and a package installer.
+- Add a shadcn-compatible source registry with 15 items and independent Vite and Next.js consumers.
+- Add public documentation for installation, APIs, themes, troubleshooting, and Agent Skills.
+- Expand all eight skills with worked examples, edge cases, references, and quality checks.
+- Use reproducible CI installs, test the packed archive and installed source, and gate GitHub releases on passing checks.
+- Add contribution walkthroughs and community launch drafts.
+
 ## 0.2.0 — Dashboard toolkit
 
 - Give all seven templates a shared light/dark design system, collapsible navigation, breadcrumbs, command search, demo notifications, and profile preferences.

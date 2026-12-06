@@ -355,3 +355,23 @@ dialog, .kit-modal { color: var(--foreground); }
 .showcase-count { align-self: center; color: var(--muted-foreground); font-size: 12px; }
 .component-link { display: inline-flex; align-items: center; gap: 5px; width: fit-content; color: var(--primary); font-size: 12px; }
 .component-link:hover { text-decoration: underline; }
+
+.handbook-layout { display: grid; grid-template-columns: 196px minmax(0, 800px); gap: clamp(20px, 4vw, 58px); align-items: start; }
+.handbook-nav { display: grid; gap: 3px; position: sticky; top: 95px; padding: 10px 0; font-size: 13px; }
+.handbook-nav a { padding: 7px 9px; border-radius: 7px; color: var(--muted-foreground); }
+.handbook-nav a:first-child { color: var(--foreground); font-weight: 750; background: var(--muted); }
+.handbook-nav a:hover, .handbook-nav a:focus-visible { color: var(--accent-foreground); background: var(--accent); }
+.handbook-article { min-width: 0; }
+.handbook-article > .intro { margin-bottom: 20px; }
+.handbook-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.handbook-grid .template-card { min-height: 140px; }
+.handbook-grid h2 a { display: inline-flex; align-items: baseline; gap: 5px; }
+.handbook-grid h2 a:hover { text-decoration: underline; }
+.handbook-grid .template-card p, .handbook-section p { color: var(--muted-foreground); margin-top: 7px; }
+.handbook-section { padding: 16px 0; border-top: 1px solid var(--border); }
+.handbook-section h2 { font-size: 20px; }
+.handbook-code > div { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 12px; }
+@media (max-width: 720px) {
+  .handbook-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .handbook-nav { position: static; display: flex; flex-wrap: wrap; padding: 0; }
+}

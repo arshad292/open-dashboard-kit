@@ -12,3 +12,12 @@ next-env.d.ts
 playwright-report/
 test-results/
 artifacts/screenshots/
+
+packages/dashboard-kit/source/
+packages/dashboard-kit/dist/
+packages/dashboard-kit/registry/
+packages/dashboard-kit/skills/
+packages/dashboard-kit/LICENSE
+public/r/
+*.tgz
+artifacts/release/

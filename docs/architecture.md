@@ -1,20 +1,21 @@
 # Architecture
 
-Open Dashboard Kit uses a Next.js App Router application, server-rendered routes, and shared client components for workspace state and interaction.
+Open Dashboard Kit uses a Next.js App Router site and shared React source. Canonical components, charts, templates, and pure data functions remain in the existing site directories.
 
-| Layer | Responsibilities |
+| Location | Responsibility |
 |---|---|
-| `app/` | Routes, metadata, global tokens, layout and route feedback |
-| `components/navigation/` | Workspace shell, shared navigation, command search and demo preferences |
-| `components/ui/` | Typed form, dialog, feedback, and layout components |
-| `components/charts/`, `components/tables/` | Accessible chart perspectives and the reusable table |
-| `lib/` | Fixtures, domain views, metric calculations, sort logic and CSV serialization |
-| `templates/analytics/` | Commerce dashboard and date-window orchestration |
+| `app/` | Dashboard routes, component showcase, and statically generated documentation |
+| `components/`, `templates/`, `lib/` | Canonical templates, reusable React source, fixtures, metric functions and types |
+| `scripts/distribution-manifest.mjs` | Public component and registry contracts |
+| `scripts/build-distribution.mjs` | Transitive source preparation, scoped stylesheet, ESM, declaration output, registry JSON |
+| `packages/dashboard-kit/` | Publishable package metadata and the offline installer |
+| `examples/` | Independent consumer applications for archive and registry installation |
+| `skills/` | Canonical portable skills mirrored into `.claude/skills/` |
 
-The dashboard owns the data scope. Pure data functions normalize and aggregate records. Rendering components receive explicit inputs. Domain views extend the shared model with category comparisons, focused queues, and a second diagnostic chart. The analytics view keeps its date-driven KPI calculations independent of the order explorer.
+The distribution build follows the allowlisted public entries through their imports, rewrites local aliases to relative module paths, and compiles the result into ESM and declarations. The package uses an anchor for breadcrumbs to avoid a framework dependency. Registry files and npm output derive from the same source. Registry items include their local dependency closure and target the isolated `odk/` folder.
 
-The catalog statically renders an allowlisted set of component modules as source examples. Recharts provides chart rendering and Radix Dialog handles modal focus. next-themes persists the appearance preference. Demo search indexes the workspace routes and key workflow terms; it does not index external data.
+The standalone sheet scopes selectors to `.odk`. Its semantic roles derive from the site tokens. Keep `.odk` on the document body if your app uses body-level portals. Both built-in themes preserve the same public custom properties.
 
-Replace fixtures with validated server-side adapters for a real deployment. Preserve unit, currency, and date definitions and enforce permissions before shaping records for the client.
+The examples build from the actual npm archive or installed registry payload in temporary, independent projects. The package requires React 19 and React DOM 19. Its runtime components require no Next.js adapter.
 
-Eight canonical skills live under `skills/`. The project-local `.claude/skills/` copies are synchronized and checked in the test suite.
+To attach live data, validate and authorize it on the server. Keep reporting timezones, monetary units, and filter semantics explicit. The fixtures and demo profile use fictional data.

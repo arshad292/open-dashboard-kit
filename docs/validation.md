@@ -1,6 +1,6 @@
-# Validation
+# Validation and releases
 
-The release gate uses the checked-in lockfile and runs unit tests, ESLint, TypeScript, a Next.js production build, and Playwright against that build.
+Run the checks from a clean Node.js 22 or later checkout:
 
 ```sh
 npm ci
@@ -8,12 +8,16 @@ npm test
 npm run lint
 npm run typecheck
 npm run build
+npm audit --omit=dev --audit-level=high
 npx playwright install chromium
 npm run test:e2e
+npm run test:integration
 ```
 
-The unit tests cover aggregation, reporting windows, fixture consistency, CSV protection, stable row sorting, and Agent Skill synchronization. Browser coverage includes all seven dashboards and toolkit routes, keyboard command search and focus, mobile navigation, appearance, chart rendering, action queues, table filters, pagination, column visibility, CSV download, and clipboard source. Responsive tests check viewport overflow at 360 and 768 pixels, with desktop screenshots at 1440 pixels and mobile screenshots at 390 pixels.
+The integration command checks the published archive's contents and size, installs it into an independent React application, exercises the binary installer, and builds an independent Next.js application with shadcn-installed source. Browser checks exercise the example filter, CSV download, and logistics queue.
 
-The [GitHub Actions history](https://github.com/arshad292/open-dashboard-kit/actions) shows the outcome and screenshots for each commit. [Run 47412923802](https://github.com/arshad292/open-dashboard-kit/actions/runs/47412923802) is the verified baseline before the dashboard toolkit redesign. Browser checks cover Chromium workflows. A cross-browser and formal accessibility audit remain open.
+Check the [Agent Skills specification](https://agentskills.io/specification). In addition to repository tests for YAML, referenced files and mirror files, use the official [skills-ref validator](https://github.com/agentskills/agentskills/tree/main/skills-ref) on the eight skill directories.
 
-To verify an already-running build, set `PLAYWRIGHT_BASE_URL`. To use an installed compatible Chromium browser, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE`.
+The [CI workflow](../.github/workflows/ci.yml) stages the exact tested tarball and checksum. On `master`, the release job can be requested through workflow dispatch or a maintainer's approved release commit. CI verifies the version and release notes, waits for all quality checks, and creates the GitHub release with the tested asset. npm publishing requires separate maintainer credentials or a configured npm trusted publisher.
+
+The package size check caps the compressed archive at 300 KB. Browser checks are limited to Chromium and are not a formal accessibility audit.
