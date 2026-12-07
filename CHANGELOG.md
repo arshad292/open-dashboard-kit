@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Dashboard builder
+
+- Add a visual editor with eight configurable widget types, responsive previews, drag ordering, resize handles, and undo/redo.
+- Add bounded CSV/JSON import, column mapping, local saved dashboards, and portable version 1 configuration files.
+- Export typed React components and agent implementation briefs, with optional local OpenAI and Anthropic adapters.
+- Add schema and builder documentation, editor browser regression checks, and a generated-source consumer build.
+
 ## 0.3.0 — Package and integration release
 
 - Build typed React ESM exports, standalone CSS, typed dashboard templates, and a package installer.

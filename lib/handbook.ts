@@ -52,6 +52,17 @@ const entries = {
       { title: 'Verify the skill set', text: 'Run npm test to validate YAML, folder names, reference paths, and the Claude mirrors. The Agent Skills specification recommends skills-ref validate for independent structural validation.', code: 'skills-ref validate ./skills/dashboard-design' },
     ],
   },
+  builder: {
+    title: 'Build a dashboard visually',
+    intro: 'Arrange widgets, map a dataset, preview the layout and keep the result as JSON or React source.',
+    sections: [
+      { title: 'Start with a sample', text: 'Open the Builder from the workspace navigation. Choose Commerce, Freight, or Support, or choose New for an empty canvas. Add a widget from the library, drag its grip to rearrange it, and resize it with its pointer handle or inspector controls.' },
+      { title: 'Bind a dataset', text: 'Import CSV with unique headers or JSON containing a record array or explicit columns and rows. Select a label and value column in the widget inspector. Files can contain up to 2,500 rows, 20 columns and 512 KiB.', code: '{"columns":["Team","Hours"],"rows":[["Operations",18],["Product",7]]}' },
+      { title: 'Customize and save', text: 'Change tokens in Appearance, preview desktop, tablet and mobile, and save a named copy in this browser. JSON exports use schema version 1 and include the attached dataset.' },
+      { title: 'Generate React and agent prompts', text: 'Choose Export for TSX and JSON or AI prompt for the selected coding agent. Prompts contain layout and bindings, with relevant Skill links. TSX uses the verified v0.3.0 Open Dashboard Kit package.' },
+      { title: 'Optional generation', text: 'The repository includes a local provider adapter using process environment credentials. The hosted builder works without a key and does not send your dataset anywhere.' },
+    ],
+  },
   troubleshooting: {
     title: 'Troubleshoot an installation',
     intro: 'Work through runtime, file layout, and framework boundaries before changing the toolkit.',

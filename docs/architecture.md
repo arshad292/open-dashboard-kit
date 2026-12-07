@@ -19,3 +19,9 @@ The standalone sheet scopes selectors to `.odk`. Its semantic roles derive from 
 The examples build from the actual npm archive or installed registry payload in temporary, independent projects. The package requires React 19 and React DOM 19. Its runtime components require no Next.js adapter.
 
 To attach live data, validate and authorize it on the server. Keep reporting timezones, monetary units, and filter semantics explicit. The fixtures and demo profile use fictional data.
+
+## Dashboard builder
+
+The builder uses a versioned document and immutable history, with client-only browser storage for drafts and saved copies. Data files are parsed under fixed file, row, column and cell limits. Widget previews, configuration exports and generated source share the schema and calculation code in `lib/builder/`. Charts are loaded only when needed by a widget.
+
+The optional local provider adapter is outside the Next.js application. It uses fixed provider endpoints, process environment credentials, and the same validator before returning model output. Read the [builder tutorial](builder.md) for data policies and the schema link.

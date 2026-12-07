@@ -17,11 +17,17 @@ export async function generateMetadata({ params }: Props) { const guide = await 
 
 export default async function Guide({ params }: Props) {
   const guide = await pageGuide(params);
+  const { slug } = await params;
   return <>
     <PageHeading title={guide.title} description={guide.intro} label="Documentation"/>
     {guide.sections.map(section => <section className="handbook-section" key={section.title}>
       <h2>{section.title}</h2><p>{section.text}</p>{section.code && <HandbookCode code={section.code}/>}
     </section>)}
+    {slug === 'builder' && <div className="flex flex-wrap gap-2">
+      <Link href="/builder" className="btn btn-primary">Open builder</Link>
+      <a className="btn btn-outline" href="/schemas/dashboard-v1.json">JSON schema</a>
+      <a className="btn btn-outline" href="https://github.com/arshad292/open-dashboard-kit/blob/master/docs/builder.md">Full builder tutorial</a>
+    </div>}
     <Link href="/docs" className="component-link">Back to documentation</Link>
   </>;
 }

@@ -1,4 +1,4 @@
-import { Boxes, ChartNoAxesCombined, CircleDollarSign, ClipboardList, BookOpen, Code2, Layers3, ShieldCheck, ShoppingBag, Truck, UsersRound, WandSparkles } from 'lucide-react';
+import { Boxes, ChartNoAxesCombined, CircleDollarSign, ClipboardList, BookOpen, Code2, PanelsTopLeft, Layers3, ShieldCheck, ShoppingBag, Truck, UsersRound, WandSparkles } from 'lucide-react';
 
 export const dashboardRoutes = [
   { href: '/', label: 'Analytics', icon: ChartNoAxesCombined, keywords: 'commerce reports revenue orders performance' },
@@ -11,6 +11,7 @@ export const dashboardRoutes = [
 ];
 
 export const toolkitRoutes = [
+  { href: '/builder', label: 'Dashboard builder', icon: PanelsTopLeft, keywords: 'design dashboard drag widgets csv json source code prompt' },
   { href: '/templates', label: 'Templates', icon: Layers3, keywords: 'gallery seven domain examples dashboard' },
   { href: '/docs', label: 'Documentation', icon: BookOpen, keywords: 'install quick start package npm registry skills customization troubleshooting' },
   { href: '/components', label: 'Components', icon: Code2, keywords: 'showcase design system code reusable source library' },

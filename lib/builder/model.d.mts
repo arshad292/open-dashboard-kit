@@ -1,0 +1,43 @@
+export type WidgetKind = 'kpi' | 'bars' | 'trend' | 'table' | 'activity' | 'progress' | 'statistics' | 'status';
+export type Widget = {
+  id: string; type: WidgetKind; title: string; w: number; h: number;
+  labelColumn: string; valueColumn: string; format: 'number' | 'currency' | 'percent';
+  aggregate: 'sum' | 'average' | 'count'; target: number;
+};
+export type Appearance = {
+  theme: 'system' | 'light' | 'dark'; accent: string; surface: string;
+  font: 'system' | 'editorial' | 'mono'; spacing: number; radius: number; density: 'compact' | 'comfortable';
+};
+export type Cell = string | number | boolean | null;
+export type Dataset = { name: string; columns: string[]; rows: Cell[][] };
+export type Dashboard = { version: 1; title: string; industry: string; appearance: Appearance; widgets: Widget[]; dataset: Dataset | null };
+export type History = { past: Dashboard[]; current: Dashboard; future: Dashboard[] };
+export type HistoryAction = { type: 'load'; doc: Dashboard } | { type: 'undo' | 'redo' } | { type: 'edit'; edit: (doc: Dashboard) => Dashboard };
+export type WidgetData = {
+  metric: number | null; columns: string[]; rows: Cell[][]; points: { name: string; value: number }[];
+  activity: { label: string; value: string }[]; statistics: { label: string; value: number | null }[]; progress: number | null;
+};
+export const VERSION: 1;
+export const MAX_ROWS: number;
+export const MAX_COLUMNS: number;
+export const MAX_WIDGETS: number;
+export const MAX_DATA_BYTES: number;
+export const MAX_CONFIG_BYTES: number;
+export const WIDGETS: Record<WidgetKind, { name: string; description: string; w: number; h: number }>;
+export const FONTS: Record<Appearance['font'], string>;
+export const DEFAULT_APPEARANCE: Appearance;
+export function validateDataset(data: unknown): Dataset;
+export function validateDashboard(data: unknown): Dashboard;
+export function parseDashboard(text: string): Dashboard;
+export function parseCsv(text: string): { columns: string[]; rows: string[][] };
+export function parseDataset(text: string, fileName: string): Dataset;
+export function numeric(value: Cell | undefined): number | null;
+export function suggestedColumns(dataset: Dataset | null): Pick<Widget, 'labelColumn' | 'valueColumn'>;
+export function makeWidget(type: WidgetKind, id: string, dataset?: Dataset | null): Widget;
+export function replaceDataset(doc: Dashboard, dataset: Dataset | null): Dashboard;
+export function relocate(widgets: Widget[], source: string, target: string, after?: boolean): Widget[];
+export function historyFor(doc: Dashboard): History;
+export function historyReducer(history: History, action: HistoryAction): History;
+export function dashboardStyle(a: Appearance, dark: boolean): Record<string, string>;
+export function formatValue(value: number | null, format: Widget['format']): string;
+export function widgetData(widget: Widget, dataset: Dataset | null): WidgetData;

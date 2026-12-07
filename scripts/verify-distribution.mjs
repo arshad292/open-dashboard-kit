@@ -6,6 +6,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { chromium } from '@playwright/test';
+import { dashboardSource } from '../lib/builder/output.mjs';
+import { samples } from '../lib/builder/samples.mjs';
 
 const exec = promisify(execFile);
 const root = resolve(import.meta.dirname, '..');
@@ -80,6 +82,11 @@ async function testPackage(archive) {
   }
   await cli(['skills', 'all', '--agent', 'portable']);
   assert.equal((await readdir(join(portable, 'skills'))).length, 8);
+  const appSource = join(cwd, 'src/main.tsx');
+  await writeFile(join(cwd, 'src/GeneratedDashboard.tsx'), dashboardSource(samples.commerce));
+  const source = await readFile(appSource, 'utf8');
+  await writeFile(appSource, "import GeneratedDashboard from './GeneratedDashboard';\n" +
+    source.replace('createRoot(root).render(<App/>);', "createRoot(root).render(location.search.includes('generated') ? <GeneratedDashboard/> : <App/>);"));
   await command('npm', ['run', 'build'], cwd);
   await browserCheck(cwd, 'node_modules/vite/bin/vite.js', ['preview', '--host', '127.0.0.1', '--port', '41281', '--strictPort'], 'http://127.0.0.1:41281', async page => {
     await page.getByRole('heading', { name: 'Support operations' }).waitFor();
@@ -88,8 +95,15 @@ async function testPackage(archive) {
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Export CSV' }).click();
     assert.equal((await download).suggestedFilename(), 'support-tickets.csv');
+    await page.goto('http://127.0.0.1:41281/?generated');
+    await page.getByRole('heading', { name: 'Commerce operations' }).waitFor();
+    const chart = page.getByRole('heading', { name: 'Daily revenue' });
+    await chart.waitFor();
+    await page.getByText('Chart values', { exact: true }).first().click();
+    assert.ok(await page.getByText('2026-11-22', { exact: true }).first().isVisible());
+    assert.ok(await page.getByRole('heading', { name: 'Order summary' }).isVisible());
   });
-  console.log('PASS packaged React/Vite build, filter and CSV; installer dry-run, repeat, conflicts, symlinks and both skill destinations.');
+  console.log('PASS packaged React/Vite build, generated dashboard, filter and CSV; installer dry-run, repeat, conflicts, symlinks and both skill destinations.');
 }
 
 async function testRegistry() {

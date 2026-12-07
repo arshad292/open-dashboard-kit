@@ -21,3 +21,5 @@ Check the [Agent Skills specification](https://agentskills.io/specification). In
 The [CI workflow](../.github/workflows/ci.yml) stages the exact tested tarball and checksum. On `master`, the release job can be requested through workflow dispatch or a maintainer's approved release commit. CI verifies the version and release notes, waits for all quality checks, and creates the GitHub release with the tested asset. npm publishing requires separate maintainer credentials or a configured npm trusted publisher.
 
 The package size check caps the compressed archive at 300 KB. Browser checks are limited to Chromium and are not a formal accessibility audit.
+
+The builder suite exercises drag and resize, saved workspaces, versioned imports, chart mapping, prompt output, and the 2,500-row import boundary. The independent React example compiles and renders downloaded-format TSX against the packed component library. Provider unit tests use mocked responses and require no live credentials.

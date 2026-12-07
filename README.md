@@ -5,7 +5,11 @@
 
 Open Dashboard Kit is a React dashboard toolkit with seven synthetic workspaces, 37 interactive component examples, a source registry, and eight portable Agent Skills.
 
-[Live demo](https://open-dashboard-kit.vercel.app/) · [Documentation](https://open-dashboard-kit.vercel.app/docs) · [Component catalog](https://open-dashboard-kit.vercel.app/components) · [GitHub releases](https://github.com/arshad292/open-dashboard-kit/releases)
+[Dashboard builder](https://open-dashboard-kit.vercel.app/builder) · [Live demo](https://open-dashboard-kit.vercel.app/) · [Documentation](https://open-dashboard-kit.vercel.app/docs) · [Component catalog](https://open-dashboard-kit.vercel.app/components) · [GitHub releases](https://github.com/arshad292/open-dashboard-kit/releases)
+
+## Build a dashboard
+
+Open the [visual builder](https://open-dashboard-kit.vercel.app/builder) to arrange and resize widgets, import CSV or JSON, change appearance, save local copies, and export configuration, React/TypeScript source, or coding-agent prompts. See the [builder tutorial](docs/builder.md) and [JSON schema](public/schemas/dashboard-v1.json).
 
 ## Install into your project
 

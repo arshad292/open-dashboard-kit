@@ -3,6 +3,7 @@
 ## Available
 
 - Seven synthetic dashboards and a 37-component showcase
+- Visual builder with schema validation, local saved dashboards, and React and agent-prompt exports
 - Typed React package archive, shadcn registry, and offline installer
 - Installation, customization, troubleshooting, API, and agent documentation
 - Independent React and Next.js integration examples
@@ -18,5 +19,6 @@
 ## Accessibility and integration
 
 - Run keyboard and screen-reader walkthroughs across Safari, Chrome, and Firefox with the responsive layouts.
-- Add a validated server adapter example once feedback identifies a useful data provider.
+- Evaluate a secure authenticated provider route and collaborative or cross-device dashboard storage.
+- Add optional streaming or server-side query adapters for datasets beyond the browser import limits.
 - Gather workflow feedback through reproducible issues and document public adoption when independently evidenced.

@@ -1,0 +1,10 @@
+import type { Dashboard, WidgetKind, WidgetData } from './model.mjs';
+export const AGENTS: readonly ['Claude Code', 'Cursor', 'Codex', 'Gemini', 'Other coding agent'];
+export const SKILLS: string[];
+export type Agent = (typeof AGENTS)[number];
+export function recommendedSkills(doc: Dashboard): string[];
+export function promptFor(doc: Dashboard, agent: Agent): string;
+export function chartGeometry(points: WidgetData['points'], type: WidgetKind | string): {zero: number; marks: {name:string;value:number;x:number;y:number;width:number}[]; path:string};
+export function tableRecords(data: Pick<WidgetData, 'rows'>): Record<string, string | number | boolean>[];
+export function fileStem(title: string): string;
+export function dashboardSource(doc: Dashboard): string;
