@@ -83,7 +83,7 @@ export function Canvas({ doc, selected, size, preview, onSelect, onMove, onResiz
                 <GripVertical size={17} aria-hidden="true"/>
               </button>
               <button className="studio-widget-select" type="button" aria-pressed={selected === item.id}
-                aria-label={'Edit ' + item.title} onClick={() => onSelect(item.id)}>{WIDGETS[item.type].name}</button>
+                aria-label={'Edit ' + item.title + ' · ' + WIDGETS[item.type].name} onClick={() => onSelect(item.id)}>{WIDGETS[item.type].name}</button>
             </div>}
             <DashboardWidget widget={item} dataset={doc.dataset}/>
             {!preview && <IconButton label={'Resize ' + item.title} variant="ghost" className="studio-resize"

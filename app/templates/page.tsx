@@ -1,20 +1,19 @@
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import { Card } from '@/components/ui/card';
 import { PageHeading } from '@/components/ui/kit';
+import { TemplateGallery } from '@/components/ui/template-gallery';
 import { dashboardRoutes } from '@/components/navigation/routes';
 import { workspaces } from '@/lib/workspaces.mjs';
+import '../discovery.css';
 
-export const metadata = { title: 'Templates' };
+export const metadata = { title: 'Templates', description: 'Browse, preview and install seven React dashboard templates.' };
+const categories = ['Commerce','Operations','Commerce','Commerce','Finance','Operations','Operations'];
 
 export default function Templates() {
   return <>
-    <PageHeading title="Dashboard templates" label="Toolkit" description="Explore seven working dashboards with synthetic data and reusable workflows."/>
-    <div className="template-grid">{dashboardRoutes.map(({ href, label, icon: Icon }, index) => {
-      const model = workspaces[href.split('/').at(-1) ?? ''];
-      return <Card className="template-card" key={href}><div className="template-icon" data-tone={index % 4}><Icon size={25}/></div>
-        <h2>{model?.title ?? label}</h2><p>{model?.description ?? 'Revenue trends, channel mix, period comparison, and transaction exploration.'}</p>
-        <Link className="btn btn-outline" href={href}>Open template <ArrowUpRight size={15} aria-hidden="true"/></Link></Card>;
-    })}</div>
+    <PageHeading title="Dashboard templates" label="Toolkit" description="Find a dashboard by industry, preview it live, and install its source."/>
+    <TemplateGallery entries={dashboardRoutes.map(({ href, label, icon: Icon }, index) => {
+      const slug = href.split('/').at(-1) || 'analytics';
+      const model = workspaces[slug];
+      return { href, title: model?.title ?? label, description: model?.description ?? 'Revenue trends, channel mix, period comparison, and transaction exploration.', category:categories[index], registry:'odk-' + slug, icon:<Icon size={25} aria-hidden="true"/> };
+    })}/>
   </>;
 }

@@ -86,7 +86,7 @@ async function testPackage(archive) {
   await writeFile(join(cwd, 'src/GeneratedDashboard.tsx'), dashboardSource(samples.commerce));
   const source = await readFile(appSource, 'utf8');
   await writeFile(appSource, "import GeneratedDashboard from './GeneratedDashboard';\n" +
-    source.replace('createRoot(root).render(<App/>);', "createRoot(root).render(location.search.includes('generated') ? <GeneratedDashboard/> : <App/>);"));
+    source.replace('createRoot(root).render(', "createRoot(root).render(location.search.includes('generated') ? <GeneratedDashboard/> : "));
   await command('npm', ['run', 'build'], cwd);
   await browserCheck(cwd, 'node_modules/vite/bin/vite.js', ['preview', '--host', '127.0.0.1', '--port', '41281', '--strictPort'], 'http://127.0.0.1:41281', async page => {
     await page.getByRole('heading', { name: 'Support operations' }).waitFor();
@@ -95,6 +95,9 @@ async function testPackage(archive) {
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Export CSV' }).click();
     assert.equal((await download).suggestedFilename(), 'support-tickets.csv');
+    await page.goto('http://127.0.0.1:41281/?connected');
+    await page.getByRole('heading', { name: 'Connected tickets' }).waitFor();
+    assert.ok(await page.getByText('30', { exact: true }).isVisible());
     await page.goto('http://127.0.0.1:41281/?generated');
     await page.getByRole('heading', { name: 'Commerce operations' }).waitFor();
     const chart = page.getByRole('heading', { name: 'Daily revenue' });
@@ -126,7 +129,7 @@ try {
   const packed = await command('npm', ['pack', './packages/dashboard-kit', '--json', '--pack-destination', temp], root);
   const [{ filename, files, size }] = JSON.parse(packed.stdout);
   const paths = new Set(files.map(file => file.path));
-  for (const required of ['dist/index.js', 'dist/index.d.ts', 'dist/charts.js', 'dist/templates.d.ts', 'bin/odk.mjs', 'LICENSE', 'skills/dashboard-design/SKILL.md']) {
+  for (const required of ['dist/index.js', 'dist/index.d.ts', 'dist/charts.js', 'dist/templates.d.ts', 'dist/extensions.d.ts', 'bin/odk.mjs', 'LICENSE', 'skills/dashboard-design/SKILL.md']) {
     assert.ok(paths.has(required), required);
   }
   assert.ok(!files.some(file => file.path.startsWith('source/') || file.path.startsWith('node_modules/')));

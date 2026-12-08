@@ -43,7 +43,7 @@ async function closure(roots) {
     if (files.has(path)) return;
     files.add(path);
     for (const target of (await source(path)).imports.values()) await visit(target);
-    if (['lib/table.mjs', 'lib/analytics.mjs', 'lib/workspaces.mjs'].includes(path)) await visit(path.replace(/\.mjs$/, '.d.mts'));
+    if (['lib/table.mjs', 'lib/analytics.mjs', 'lib/workspaces.mjs', 'lib/extensions/adapters.mjs', 'lib/extensions/registry.mjs'].includes(path)) await visit(path.replace(/\.mjs$/, '.d.mts'));
   }
   for (const item of roots) await visit(item);
   return [...files].sort();
@@ -77,7 +77,7 @@ for (const path of [sources, registry, publicRegistry, join(pkg, 'dist'), join(p
   await rm(path, { recursive: true, force: true });
 }
 const styles = standaloneStyles(await readFile(join(root, 'app/globals.css'), 'utf8'));
-const allRoots = Object.values(components).flatMap(([, , roots]) => roots);
+const allRoots = [...Object.values(components).flatMap(([, , roots]) => roots), 'lib/extensions/adapters.mjs', 'lib/extensions/registry.mjs', 'components/extensions/data-resource.tsx'];
 const files = await closure(allRoots);
 for (const file of files) await write(sources, file, (await source(file)).content);
 for (const [name, lines] of Object.entries(entrypoints)) {

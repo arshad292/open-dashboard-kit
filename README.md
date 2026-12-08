@@ -5,7 +5,7 @@
 
 Open Dashboard Kit is a React dashboard toolkit with seven synthetic workspaces, 37 interactive component examples, a source registry, and eight portable Agent Skills.
 
-[Dashboard builder](https://open-dashboard-kit.vercel.app/builder) · [Live demo](https://open-dashboard-kit.vercel.app/) · [Documentation](https://open-dashboard-kit.vercel.app/docs) · [Component catalog](https://open-dashboard-kit.vercel.app/components) · [GitHub releases](https://github.com/arshad292/open-dashboard-kit/releases)
+[Dashboard builder](https://open-dashboard-kit.vercel.app/builder) · [Project overview](https://open-dashboard-kit.vercel.app/home) · [Live analytics](https://open-dashboard-kit.vercel.app/) · [Documentation](https://open-dashboard-kit.vercel.app/docs) · [Component catalog](https://open-dashboard-kit.vercel.app/components) · [GitHub releases](https://github.com/arshad292/open-dashboard-kit/releases)
 
 ## Build a dashboard
 
@@ -16,7 +16,7 @@ Open the [visual builder](https://open-dashboard-kit.vercel.app/builder) to arra
 Use Node.js 22 or later and React 19. Download the package archive from [GitHub releases](https://github.com/arshad292/open-dashboard-kit/releases) or build it locally using the commands below.
 
 ```sh
-npm install ./open-dashboard-kit-0.3.0.tgz
+npm install ./open-dashboard-kit-0.4.0.tgz
 npm exec -- odk list
 npm exec -- odk skills dashboard-design
 ```
@@ -31,6 +31,10 @@ npx shadcn@4.24.1 add https://open-dashboard-kit.vercel.app/r/odk-logistics.json
 ```
 
 The [registry index](https://open-dashboard-kit.vercel.app/r/registry.json) lists all 15 items. To install without shadcn, use `npm exec -- odk add odk-button odk-data-table`. The bundled CLI provides a dry run, refuses to overwrite local edits, and prints the runtime dependencies to install.
+
+## Integrate and extend
+
+Explore the [template gallery](https://open-dashboard-kit.vercel.app/templates), [component playground](https://open-dashboard-kit.vercel.app/playground), and [data demo](https://open-dashboard-kit.vercel.app/integrations). Import typed adapters and plugin registration from `open-dashboard-kit/extensions`. The [public API](docs/public-api.md), [data integration guide](docs/integrations.md), and [release policy](docs/releasing.md) document versioning and the independent examples.
 
 ## Run or build from source
 
@@ -50,7 +54,7 @@ npm run build:distribution
 npm pack ./packages/dashboard-kit
 ```
 
-[Examples](examples/) show package use in React and a registry-installed Next.js dashboard. [Architecture](docs/architecture.md), [template metrics](docs/templates.md), and [validation](docs/validation.md) explain design and testing.
+[Examples](examples/) show package use in React and a registry-installed Next.js dashboard. [Architecture](docs/architecture.md), [validation](docs/validation.md), [project metrics](docs/project-metrics.md), and the [90-day roadmap](docs/roadmap.md) track design, checks, and maintenance.
 
 ## Use the eight Agent Skills
 

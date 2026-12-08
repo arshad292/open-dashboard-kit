@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — Dashboard builder
+## 0.4.0 — Developer adoption
+
+- Add the v1 extension registry, five bounded HTTP data adapters, reusable resource states, and independent integration examples.
+- Add an interactive playground, searchable template gallery with same-origin previews, documentation search, a project overview, and SEO assets.
+- Document public API stability, migration, secure integration, quality checks and release procedures.
+- Add automated WCAG checks, clean-install verification, and dependency monitoring.
+
+### Dashboard builder (previously unreleased)
 
 - Add a visual editor with eight configurable widget types, responsive previews, drag ordering, resize handles, and undo/redo.
 - Add bounded CSV/JSON import, column mapping, local saved dashboards, and portable version 1 configuration files.

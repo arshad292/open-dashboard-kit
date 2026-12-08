@@ -32,7 +32,7 @@ export const DashboardWidget = memo(function DashboardWidget({ widget, dataset }
     {widget.type === 'activity' && (data.activity.length ? <dl className="studio-pairs">
       {data.activity.map(({ label, value }, index) => <div key={index}><dt>{label}</dt><dd>{value}</dd></div>)}</dl> : <EmptyState title="No activity yet"/>)}
     {widget.type === 'status' && (data.points.length ? <ul className="studio-status-list">{data.points.map(point => <li key={point.name}>
-      <StatusIndicator label={point.name} tone={/paid|closed|delivered|done|active/i.test(point.name) ? 'positive' : /refund|blocked|exception/i.test(point.name) ? 'critical' : 'neutral'}/>
+      <StatusIndicator label={point.name} tone={/^(paid|closed|delivered|done|active)$/i.test(point.name) ? 'positive' : /refund|blocked|exception/i.test(point.name) ? 'critical' : 'neutral'}/>
       <strong>{point.value}</strong></li>)}</ul> : <EmptyState title="No statuses yet"/>)}
     {(widget.type === 'bars' || widget.type === 'trend') && <Plot points={data.points} type={widget.type} format={widget.format}/>}
   </Card>;

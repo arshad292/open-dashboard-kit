@@ -11,7 +11,9 @@ Build and verify both examples from the toolkit checkout with `npm run build:dis
 
 ## React package
 
-Copy `package-react` outside the repository, then run `npm install /absolute/path/open-dashboard-kit-0.3.0.tgz` and `npm run dev` in that copy.
+Copy `package-react` outside the repository, then run `npm install /absolute/path/open-dashboard-kit-0.4.0.tgz` and `npm run dev` in that copy.
+
+The React starter also has a [connected example](package-react/) with static JSON, REST, Django REST Framework, FastAPI, and Supabase configurations. Run the [synthetic APIs](data-sources/) separately.
 
 ## shadcn registry
 

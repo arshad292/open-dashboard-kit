@@ -21,3 +21,7 @@ packages/dashboard-kit/LICENSE
 public/r/
 *.tgz
 artifacts/release/
+
+__pycache__/
+*.py[cod]
+.venv/

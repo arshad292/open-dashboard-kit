@@ -98,7 +98,7 @@ export function Showcase({ sources }: { sources: Record<string, string> }) {
     </div>
     {items.length ? <div className="showcase-grid">{items.map(([name, group, path, description, usage]) => <Card className="showcase-example" key={name}>
       <PanelHeader title={name} action={<Badge>{group}</Badge>}/><p>{description}</p>
-      <div className="live-preview" aria-label={name + ' live preview'}><Preview name={name}/></div>
+      <div className="live-preview" role="group" aria-label={name + ' live preview'}><Preview name={name}/></div>
       <ComponentSource code={usage} source={sources[path]} path={path}/>
       <a className="component-link" href={'https://github.com/arshad292/open-dashboard-kit/blob/master/' + path}>View complete source <ArrowUpRight size={13} aria-hidden="true"/></a>
     </Card>)}</div> : <EmptyState title="No matching components" action={<Button onClick={() => { setCategory('All'); setQuery(''); }}>Clear filters</Button>}/>}

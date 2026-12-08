@@ -39,9 +39,9 @@ export function ToolPanel({ dataset, add, importData, clearData, widgetCount, ma
       <div className="studio-palette">{(Object.keys(WIDGETS) as WidgetKind[]).map(type => {
         const { name, description } = WIDGETS[type];
         const Icon = icons[type];
-        return <button type="button" key={type} aria-label={'Add ' + name} disabled={widgetCount >= maxWidgets} onClick={() => add(type)}>
+        return <button type="button" key={type} disabled={widgetCount >= maxWidgets} onClick={() => add(type)}>
           <span className="studio-palette-icon"><Icon size={17} aria-hidden="true"/></span>
-          <span><strong>{name}</strong><small>{description}</small></span>
+          <span><strong><span className="sr-only">Add </span>{name}</strong><small>{description}</small></span>
         </button>;
       })}</div>
     </section>

@@ -25,3 +25,7 @@ To attach live data, validate and authorize it on the server. Keep reporting tim
 The builder uses a versioned document and immutable history, with client-only browser storage for drafts and saved copies. Data files are parsed under fixed file, row, column and cell limits. Widget previews, configuration exports and generated source share the schema and calculation code in `lib/builder/`. Charts are loaded only when needed by a widget.
 
 The optional local provider adapter is outside the Next.js application. It uses fixed provider endpoints, process environment credentials, and the same validator before returning model output. Read the [builder tutorial](builder.md) for data policies and the schema link.
+
+## Extensions and data
+
+The package extension registry is scoped to each application. A validated plugin can add React widget, chart and template views, theme tokens, and loadable adapters. Registration is atomic. The visual builder retains its separate serializable schema and built-in widget list. The browser integration demo applies registry entries to React views and fetches synthetic records from static endpoints. Host applications own authorization, server-only credentials, pagination and data selection. See the [extension and adapter guide](integrations.md).

@@ -1,3 +1,4 @@
+import { ConnectedDashboard } from './connected';
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { DataTable, PageHeading, SelectField, StatusIndicator, ToastProvider } from 'open-dashboard-kit';
@@ -36,4 +37,4 @@ function App() {
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing application root');
-createRoot(root).render(<App/>);
+createRoot(root).render(location.search.includes('connected') ? <ConnectedDashboard/> : <App/>);

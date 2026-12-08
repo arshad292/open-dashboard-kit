@@ -17,6 +17,11 @@ export const components = {
 };
 
 export const entrypoints = {
+  extensions: [
+    "export * from './lib/extensions/adapters.mjs';",
+    "export * from './lib/extensions/registry.mjs';",
+    "export { DataResource } from './components/extensions/data-resource.js';",
+  ],
   index: [
     "export { Button } from './components/ui/button.js';",
     "export { Card } from './components/ui/card.js';",

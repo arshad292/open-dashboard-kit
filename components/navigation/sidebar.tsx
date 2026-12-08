@@ -23,7 +23,7 @@ function SidebarContent({ onNavigate, collapsed = false }: { onNavigate?: () => 
     </Link>;
   });
   return <>
-    <Link className="brand" href="/" onClick={onNavigate} aria-label="Open Dashboard Kit"><span className="brand-mark" aria-hidden="true"><i/><i/><i/></span><span className="brand-copy">Open Dashboard<small>Kit</small></span></Link>
+    <Link className="brand" href="/" onClick={onNavigate} aria-label="Open Dashboard Kit"><span className="brand-mark" aria-hidden="true"><i/><i/><i/></span><span className="brand-copy">Open Dashboard{' '}<small>Kit</small></span></Link>
     <div className="sidebar-workspace"><span className="workspace-sigil">OD</span><div><strong>Demo workspace</strong><small>Open-source toolkit</small></div></div>
     <nav aria-label="Dashboards" className="side-group"><p className="nav-label">Dashboards</p>{links(dashboardRoutes)}</nav>
     <nav aria-label="Toolkit pages" className="side-group"><p className="nav-label">Toolkit</p>{links(toolkitRoutes)}</nav>

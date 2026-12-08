@@ -1,6 +1,6 @@
 {
   "name": "open-dashboard-kit-site",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "license": "MIT",
   "description": "Reusable dashboard templates and agent skills for React developers.",
@@ -43,6 +43,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "axe-core": "4.14.1",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.5.0",
     "postcss": "^8.5.0",

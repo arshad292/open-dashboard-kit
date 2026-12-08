@@ -67,7 +67,7 @@ export function Header({ onMenu }: { onMenu: () => void }) {
   return <header className="topbar">
     <div className="topbar-left"><IconButton id="mobile-nav-trigger" label="Open navigation" className="mobile-menu" variant="ghost" onClick={onMenu}><Menu size={21}/></IconButton><Breadcrumbs items={crumbs}/></div>
     <div className="topbar-right">
-      <Button variant="ghost" className="global-search" aria-label="Search workspace" onClick={openSearch}><Search size={17} aria-hidden="true"/><span>Search</span><KeyHint>Ctrl K</KeyHint></Button>
+      <Button variant="ghost" className="global-search" aria-keyshortcuts="Control+K Meta+K" onClick={openSearch}><Search size={17} aria-hidden="true"/><span className="global-search-label">Search workspace</span><span className="global-search-shortcut" aria-hidden="true"><KeyHint>Ctrl K</KeyHint></span></Button>
       <IconButton label={dark ? 'Switch to light theme' : 'Switch to dark theme'} variant="ghost" onClick={() => setTheme(dark ? 'light' : 'dark')}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</IconButton>
       <Popup label="Notifications" className="header-popup" trigger={<span className="bell-icon"><Bell size={18} aria-hidden="true"/>{unread && <i aria-hidden="true"/>}</span>}>
         <div className="popup-heading"><strong>Notifications</strong><small>{unread ? '3 demo notices' : 'All read'}</small></div>
@@ -75,7 +75,7 @@ export function Header({ onMenu }: { onMenu: () => void }) {
           <strong>{notice.title}</strong><small>{notice.detail}</small></Link>)}
         {unread && <Button onClick={() => setUnread(false)}>Mark all as read</Button>}
       </Popup>
-      <Popup label="Profile" className="header-popup profile-popup" trigger={<Avatar initials="OD"/>}>
+      <Popup label="Profile OD" className="header-popup profile-popup" trigger={<Avatar initials="OD"/>}>
         <div className="popup-heading"><strong>Demo profile</strong><small>Local workspace preferences</small></div>
         <fieldset className="theme-options"><legend>Appearance</legend>{['system', 'light', 'dark'].map(option => <label key={option}><input type="radio" name="preferred-theme" checked={mounted && theme === option} onChange={() => setTheme(option)}/>{option}</label>)}</fieldset>
         <Link className="notification-link" href="/templates" onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}>Browse templates <ArrowRight size={14} aria-hidden="true"/></Link>

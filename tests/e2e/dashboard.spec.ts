@@ -99,7 +99,7 @@ test('workspace shell keyboard navigation, preferences and notifications', async
   await page.getByRole('button', { name: 'Mark all as read' }).click();
   await expect(page.getByText('All read', { exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
-  await page.locator('summary[aria-label="Profile"]').click();
+  await page.locator('summary[aria-label="Profile OD"]').click();
   await page.getByRole('radio', { name: 'dark' }).check();
   await expect(page.locator('html')).toHaveClass(/dark/);
   await page.getByRole('radio', { name: 'light' }).check();

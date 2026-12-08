@@ -1,24 +1,9 @@
-# Roadmap
+# 90-day maintenance roadmap
 
-## Available
+| Window | Work | Completion evidence |
+| --- | --- | --- |
+| Days 1–30 | Triage real install feedback weekly, record an install failure reproduction for each accepted bug, complete [keyboard and screen-reader passes](https://github.com/arshad292/open-dashboard-kit/issues/1) on core routes, and document a patch release. | Open issue triage notes, browser/assistive technology matrix, and a verified patch artifact if warranted. |
+| Days 31–60 | Design [paginated adapters](https://github.com/arshad292/open-dashboard-kit/issues/2) with cancellation and tenant-scoped examples, collect feedback on the plugin API, and validate npm publisher and Vercel Git integration permissions. | Tested cursor example, documented extension decisions, and verifiable publication or specific account blockers. |
+| Days 61–90 | Review public APIs against incoming usage, prioritize reported accessibility and starter issues, and repeat cold-load measurements using a consistent baseline. | Changelog, updated examples, and a published measurement comparison. |
 
-- Seven synthetic dashboards and a 37-component showcase
-- Visual builder with schema validation, local saved dashboards, and React and agent-prompt exports
-- Typed React package archive, shadcn registry, and offline installer
-- Installation, customization, troubleshooting, API, and agent documentation
-- Independent React and Next.js integration examples
-- Eight documented Agent Skills, canonical mirrors, and compatibility checks
-- Locked application dependencies and a gated GitHub release workflow
-
-## Distribution
-
-- Configure authorized npm publishing and verify registry installation after a maintainer publishes the validated archive.
-- Link Vercel's GitHub App to this repository for automatic deployment when its project permissions allow access.
-- Document a registry compatibility policy before adding third-party contributions.
-
-## Accessibility and integration
-
-- Run keyboard and screen-reader walkthroughs across Safari, Chrome, and Firefox with the responsive layouts.
-- Evaluate a secure authenticated provider route and collaborative or cross-device dashboard storage.
-- Add optional streaming or server-side query adapters for datasets beyond the browser import limits.
-- Gather workflow feedback through reproducible issues and document public adoption when independently evidenced.
+Maintain MIT licensing and disclose reproduced security issues through the documented reporting channel. Report available public project metrics with timestamps and their definitions. Clean-install reports and actionable feedback are the primary launch signals.

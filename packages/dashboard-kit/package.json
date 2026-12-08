@@ -1,24 +1,63 @@
 {
   "name": "open-dashboard-kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "description": "Reusable React dashboards, a component registry installer, and portable Agent Skills.",
   "license": "MIT",
   "homepage": "https://open-dashboard-kit.vercel.app/docs",
-  "repository": { "type": "git", "url": "git+https://github.com/arshad292/open-dashboard-kit.git", "directory": "packages/dashboard-kit" },
-  "bugs": "https://github.com/arshad292/open-dashboard-kit/issues",
-  "keywords": ["dashboard", "react", "typescript", "shadcn", "agent-skills"],
-  "engines": { "node": ">=22" },
-  "files": ["dist", "bin", "registry", "skills", "README.md", "LICENSE"],
-  "bin": { "odk": "./bin/odk.mjs" },
-  "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./charts": { "types": "./dist/charts.d.ts", "import": "./dist/charts.js" },
-    "./templates": { "types": "./dist/templates.d.ts", "import": "./dist/templates.js" },
-    "./styles.css": "./dist/styles.css"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arshad292/open-dashboard-kit.git",
+    "directory": "packages/dashboard-kit"
   },
-  "sideEffects": ["**/*.css"],
-  "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "bugs": "https://github.com/arshad292/open-dashboard-kit/issues",
+  "keywords": [
+    "dashboard",
+    "react",
+    "typescript",
+    "shadcn",
+    "agent-skills"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "registry",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "odk": "./bin/odk.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "import": "./dist/charts.js"
+    },
+    "./templates": {
+      "types": "./dist/templates.d.ts",
+      "import": "./dist/templates.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./extensions": {
+      "types": "./dist/extensions.d.ts",
+      "import": "./dist/extensions.js"
+    }
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.0",
     "clsx": "^2.1.1",

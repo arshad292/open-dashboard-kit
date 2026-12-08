@@ -13,7 +13,7 @@ test('builder edits, reorders, resizes and tracks undo and redo', async ({ page 
   await expect(page.locator('.studio-plot')).toHaveCount(2);
   await page.screenshot({ path: folder + '/builder-desktop.png', fullPage: false, animations:'disabled' });
 
-  await page.getByRole('button', {name:'Add Progress',exact:true}).click();
+  await page.getByRole('button', {name:/^Add Progress/}).click();
   await expect(tiles).toHaveCount(7);
   const inspector = page.getByRole('complementary',{name:'Inspector'});
   const title = inspector.getByLabel('Widget title');

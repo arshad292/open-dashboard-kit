@@ -5,7 +5,7 @@ const entries = {
     title: 'Install Open Dashboard Kit',
     intro: 'Choose a versioned npm tarball for imports or install source files with shadcn.',
     sections: [
-      { title: 'Install the release asset', text: 'Download the .tgz from the GitHub release and install it from the root of your React 19 project. the npm package is awaiting registry publication.', code: 'npm install ./open-dashboard-kit-0.3.0.tgz\nnpm exec -- odk list' },
+      { title: 'Install the release asset', text: 'Download the .tgz from the GitHub release and install it from the root of your React 19 project. The npm package is awaiting registry publication.', code: 'npm install ./open-dashboard-kit-0.4.0.tgz\nnpm exec -- odk list' },
       { title: 'Build the archive from source', text: 'Use Node.js 22 or later. Run these commands in the toolkit checkout, then install the resulting tarball in your existing application.', code: 'npm ci\nnpm run build:distribution\nnpm pack ./packages/dashboard-kit' },
       { title: 'Install source with shadcn', text: 'Use shadcn 4.24.1 in your project. The registry writes into odk/ and declares the minimum runtime dependencies for each item.', code: 'npx shadcn@4.24.1 add https://open-dashboard-kit.vercel.app/r/odk-data-table.json' },
       { title: 'Add a full dashboard', text: 'Import the installed default component from odk/templates/logistics. Replace logistics with another template name to install a different domain example.', code: 'npx shadcn@4.24.1 add https://open-dashboard-kit.vercel.app/r/odk-logistics.json' },
@@ -61,6 +61,16 @@ const entries = {
       { title: 'Customize and save', text: 'Change tokens in Appearance, preview desktop, tablet and mobile, and save a named copy in this browser. JSON exports use schema version 1 and include the attached dataset.' },
       { title: 'Generate React and agent prompts', text: 'Choose Export for TSX and JSON or AI prompt for the selected coding agent. Prompts contain layout and bindings, with relevant Skill links. TSX uses the verified v0.3.0 Open Dashboard Kit package.' },
       { title: 'Optional generation', text: 'The repository includes a local provider adapter using process environment credentials. The hosted builder works without a key and does not send your dataset anywhere.' },
+    ],
+  },
+  integrations: {
+    title: 'Data adapters and extensions',
+    intro: 'Connect static JSON, REST, Django REST Framework, FastAPI, and Supabase PostgREST responses to reusable React views.',
+    sections: [
+      { title: 'Select an adapter', text: 'Static, REST and Supabase accept flat record arrays. Django REST Framework uses results and FastAPI uses items. Create an adapter with a trusted URL. DataResource provides loading, retry and empty states.' },
+      { title: 'Register view extensions', text: 'Create a registry and register a plugin with apiVersion 1. Widget, chart and template renderers accept rows and scalar options. Themes supply CSS custom-property tokens, and adapters supply load.' },
+      { title: 'Handle permissions', text: 'Serve data behind your application authorization. Keep private credentials server-side. Browser Supabase integrations use a public key and Row Level Security.' },
+      { title: 'Keep contracts compatible', text: 'Your application selects and renders registry entries. The public JSON dashboard remains schema v1. Use a host adapter for paging or nested responses and keep sizing limits explicit.' },
     ],
   },
   troubleshooting: {

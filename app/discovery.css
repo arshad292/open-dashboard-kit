@@ -1,0 +1,15 @@
+.discovery-preview-grid,.discovery-playground{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:start}
+.discovery-fields{display:grid;gap:11px;margin-top:14px}
+.discovery-live-inner{min-height:145px;border:1px dashed var(--input);border-radius:10px;padding:16px;margin-top:12px;display:grid;align-items:center;justify-items:start;background:var(--background)}
+.discovery-live-inner>.panel,.discovery-live-inner>.kit-progress{width:100%}
+.gallery-controls{display:flex;flex-wrap:wrap;gap:10px}
+.gallery-card-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.gallery-embed{width:100%;height:min(62vh,560px);border:1px solid var(--input);border-radius:9px;background:var(--background)}
+.gallery-category{font-size:11px;font-weight:700;color:var(--muted-foreground)}
+.discovery-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:28px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.discovery-hero h1{font-size:clamp(35px,4.5vw,66px);max-width:16ch}
+.discovery-hero p:not(.eyebrow){color:var(--muted-foreground);max-width:48ch;margin:13px 0}
+.discovery-hero .gallery-card-actions{margin-top:22px}
+.discovery-hero-demo{background:var(--background);padding:12px;border-radius:12px;border:1px solid var(--border);min-width:0}
+.discovery-hero-demo strong{display:block;margin:4px 0 8px}
+@media(max-width:680px){.discovery-hero,.discovery-preview-grid,.discovery-playground{grid-template-columns:minmax(0,1fr)}.discovery-hero{padding:17px}}
