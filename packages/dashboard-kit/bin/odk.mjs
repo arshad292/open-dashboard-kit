@@ -4,7 +4,7 @@ import { dirname, join, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const pkg = new URL('../', import.meta.url);
-const usage = 'odk list | odk add <item...> | odk skills <name...|all> [--agent claude|portable]\nOptions: --cwd <directory> --dry-run';
+const usage = 'odk mcp | odk list | odk add <item...> | odk skills <name...|all> [--agent claude|portable]\nOptions: --cwd <directory> --dry-run';
 
 async function loadJson(path) {
   return JSON.parse(await readFile(new URL(path, pkg), 'utf8'));
@@ -52,6 +52,15 @@ async function run() {
     options: { cwd: { type: 'string' }, agent: { type: 'string' }, 'dry-run': { type: 'boolean' }, help: { type: 'boolean', short: 'h' } },
   });
   if (values.help || !command) return console.log(usage);
+  if (command === 'mcp') {
+    if (names.length || values.cwd || values.agent || values['dry-run']) throw new Error('Usage: odk mcp');
+    try { await (await import('./mcp.mjs')).startMcp(); }
+    catch (error) {
+      if (error.code === 'ERR_MODULE_NOT_FOUND') throw new Error('Install the package with optional MCP dependencies enabled and build the distribution for a source checkout.');
+      throw new Error('MCP could not start. Reinstall the archive or run the distribution build.');
+    }
+    return;
+  }
   if (!['list', 'add', 'skills'].includes(command)) throw new Error(usage);
   if (values.agent && command !== 'skills') throw new Error('--agent is only valid for skills');
   const index = await loadJson('registry/registry.json');

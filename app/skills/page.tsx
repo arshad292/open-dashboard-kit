@@ -1,27 +1,16 @@
-import { ArrowUpRight } from 'lucide-react';
-import { Card } from '@/components/ui/card';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { SkillsBrowser } from '@/components/agent/skills-browser';
+import type { SkillEntry } from '@/components/agent/skills-browser';
 import { PageHeading } from '@/components/ui/kit';
+import '../agent.css';
 
 export const metadata = { title: 'Agent Skills' };
 
-const skills = [
-  ['dashboard-design', 'Dashboard architecture and end-to-end implementation'],
-  ['ui-ux-design', 'Workflow hierarchy and user interaction'],
-  ['design-system', 'Semantic tokens and component APIs'],
-  ['data-visualization', 'Metric definitions and accessible charts'],
-  ['responsive-layout', 'Mobile and desktop layout behavior'],
-  ['dashboard-accessibility', 'Keyboard navigation, contrast, semantics and focus'],
-  ['dashboard-code-review', 'Correctness, security and regression review'],
-  ['logistics-dashboard', 'Freight and delivery reporting'],
-];
-
-export default function Skills() {
+export default async function Skills() {
+  const {skills}:{skills:SkillEntry[]} = JSON.parse(await readFile(join(process.cwd(),'public/agent/skills.json'),'utf8'));
   return <>
-    <PageHeading title="Eight Agent Skills" label="Toolkit" description="Source instructions for Claude Code and other Agent Skills-compatible tools."/>
-    <Card className="chart-panel"><h2>Install locally</h2><p>Clone the repository, start Claude Code in its root, then invoke a skill by name.</p>
-      <pre className="source-code">{'git clone https://github.com/arshad292/open-dashboard-kit.git\ncd open-dashboard-kit\n# In Claude Code: /dashboard-design'}</pre></Card>
-    <div className="template-grid">{skills.map(([name, description]) => <Card key={name} className="template-card">
-      <h2>{name}</h2><p>{description}</p><a className="btn btn-outline" href={'https://github.com/arshad292/open-dashboard-kit/tree/master/skills/' + name}>View skill source <ArrowUpRight size={15} aria-hidden="true"/></a>
-    </Card>)}</div>
+    <PageHeading title="Agent Skills" label="Toolkit" description="Search workflows, examples and references for dashboard development, then copy a skill into your coding project."/>
+    <SkillsBrowser skills={skills}/>
   </>;
 }

@@ -7,3 +7,10 @@
 | Days 61–90 | Review public APIs against incoming usage, prioritize reported accessibility and starter issues, and repeat cold-load measurements using a consistent baseline. | Changelog, updated examples, and a published measurement comparison. |
 
 Maintain MIT licensing and disclose reproduced security issues through the documented reporting channel. Report available public project metrics with timestamps and their definitions. Clean-install reports and actionable feedback are the primary launch signals.
+
+
+## Agent workflows
+
+- Verify native MCP setup in more client versions and document compatibility changes with each supported revision.
+- Collect real feedback on recommendation rules, date grain, timezones, currency and ratios.
+- Measure representative agent-assisted tasks with explicit success criteria and report model-specific results separately from protocol benchmarks.

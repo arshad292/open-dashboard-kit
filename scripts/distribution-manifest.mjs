@@ -17,6 +17,12 @@ export const components = {
 };
 
 export const entrypoints = {
+  agent: [
+    "export * from './lib/agent/planner.mjs';",
+    "export { parseDashboard, parseDataset, validateDashboard, validateDataset } from './lib/builder/model.mjs';",
+    "export { dashboardSource } from './lib/builder/output.mjs';",
+    "export type { Dashboard, Dataset, Widget } from './lib/builder/model.mjs';",
+  ],
   extensions: [
     "export * from './lib/extensions/adapters.mjs';",
     "export * from './lib/extensions/registry.mjs';",

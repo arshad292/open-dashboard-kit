@@ -9,6 +9,7 @@ The package supports Node.js 22+, React 19, ESM, and TypeScript. Import `open-da
 | `open-dashboard-kit/charts` | BreakdownChart, RevenueChart, ChannelChart, BreakdownPoint |
 | `open-dashboard-kit/templates` | AnalyticsDashboard, DomainDashboard, Domain |
 | `open-dashboard-kit/extensions` | createDashboardRegistry, EXTENSION_API_VERSION, createJsonAdapter, normalizeData, DataResource, MAX_RESPONSE_BYTES, MAX_DATA_ROWS, AdapterKind, AdapterOptions, DataAdapter, DataCell, DataRow, DashboardPlugin, ExtensionEntries, ExtensionViewProps |
+| `open-dashboard-kit/agent` | planDashboard, profileDataset, recommendWidgets, reviewDashboard, parseDashboard, parseDataset, validateDashboard, validateDataset, dashboardSource and associated types |
 | `open-dashboard-kit/styles.css` | Container styling and documented semantic design tokens |
 
 Use native HTML props for Button, Card, Input, SearchField, SelectField, and Checkbox. Supply accessible names via component labels, use numeric values with Progress and the charts, and keep fetching and user permissions in the host application. The [component API](https://open-dashboard-kit.vercel.app/docs/api) describes table, chart, dialog, and client-boundary contracts. The [playground](https://open-dashboard-kit.vercel.app/playground) generates six worked JSX examples.

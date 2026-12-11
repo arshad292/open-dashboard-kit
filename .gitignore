@@ -25,3 +25,5 @@ artifacts/release/
 __pycache__/
 *.py[cod]
 .venv/
+
+public/agent/

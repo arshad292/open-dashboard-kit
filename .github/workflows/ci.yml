@@ -52,6 +52,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - run: npm run test:mcp
       - run: npm audit --audit-level=high
       - name: Install Chromium
         run: npx playwright install --with-deps chromium

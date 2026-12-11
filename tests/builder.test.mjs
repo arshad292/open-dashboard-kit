@@ -106,8 +106,10 @@ test('all prompt targets include relevant skill references without embedding raw
     assert.ok(text.includes('dashboard-accessibility'));
     assert.ok(!text.includes('SHP-101'));
   }
-  assert.equal(recommendedSkills(samples.commerce).length,7);
-  assert.equal(recommendedSkills(samples.freight).length,8);
+  assert.ok(recommendedSkills(samples.commerce).includes('dashboard-generation'));
+  assert.ok(recommendedSkills(samples.commerce).includes('data-integration'));
+  assert.equal(recommendedSkills(samples.commerce).includes('logistics-dashboard'),false);
+  assert.ok(recommendedSkills(samples.freight).includes('logistics-dashboard'));
 });
 
 test('optional provider contracts use fixed endpoints and validate model output', async () => {

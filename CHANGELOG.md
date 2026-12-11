@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — AI-native workflows
+
+- Add a local MCP server with eight read-only tools and modern and legacy stdio negotiation.
+- Add deterministic briefing, dataset profiling, chart recommendations, and configuration review for browser and agent clients.
+- Publish component metadata, design tokens, documentation and skill indexes. Add six Agent Skills with examples and a searchable browser.
+- Verify SDK workflows, release archives and generated React with protocol and browser tests.
+
 ## 0.4.0 — Developer adoption
 
 - Add the v1 extension registry, five bounded HTTP data adapters, reusable resource states, and independent integration examples.

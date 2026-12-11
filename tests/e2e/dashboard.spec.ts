@@ -66,8 +66,8 @@ test('toolkit gallery, six domain dashboards, filters and component examples', a
     await expect(page.getByRole('button',{name:'Export CSV'})).toBeEnabled();
   }
   await page.goto('/skills');
-  await expect(page.getByRole('heading',{name:'Eight Agent Skills'})).toBeVisible();
-  await expect(page.getByRole('link',{name:'View skill source'})).toHaveCount(8);
+  await expect(page.getByRole('heading',{name:'Agent Skills',exact:true})).toBeVisible();
+  await expect(page.getByRole('link',{name:'View skill source'})).toHaveCount(14);
   await page.goto('/components');
   await expect(page.getByRole('heading',{name:'Reusable components'})).toBeVisible();
   await expect(page.locator('.showcase-example')).toHaveCount(37);

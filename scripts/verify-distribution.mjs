@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { chromium } from '@playwright/test';
-import { dashboardSource } from '../lib/builder/output.mjs';
+import { call, connectAgent } from '../examples/agent-workflow.mjs';
 import { samples } from '../lib/builder/samples.mjs';
 
 const exec = promisify(execFile);
@@ -60,6 +60,8 @@ async function testPackage(archive) {
   const cwd = join(temp, 'package-react');
   await cp(join(root, 'examples/package-react'), cwd, { recursive: true });
   await command('npm', ['install', '--no-audit', '--no-fund', archive], cwd);
+  await command(process.execPath, ['--input-type=module', '-e',
+    "import { planDashboard, reviewDashboard } from 'open-dashboard-kit/agent'; if (!reviewDashboard(planDashboard({brief:'Freight operations'}).dashboard).valid) process.exit(1);"], cwd);
   const binary = join(cwd, 'node_modules/open-dashboard-kit/bin/odk.mjs');
   const cli = (args, expectedFailure) => command(process.execPath, [binary, ...args], cwd, expectedFailure);
   assert.match((await cli(['list'])).stdout, /odk-logistics/);
@@ -81,9 +83,14 @@ async function testPackage(archive) {
     await rm(portable);
   }
   await cli(['skills', 'all', '--agent', 'portable']);
-  assert.equal((await readdir(join(portable, 'skills'))).length, 8);
+  assert.equal((await readdir(join(portable, 'skills'))).length, 14);
   const appSource = join(cwd, 'src/main.tsx');
-  await writeFile(join(cwd, 'src/GeneratedDashboard.tsx'), dashboardSource(samples.commerce));
+  const client = await connectAgent(binary);
+  try {
+    const { files, valid } = await call(client,'generate_dashboard_scaffold',{configuration:samples.commerce});
+    assert.equal(valid,true);
+    await writeFile(join(cwd, 'src/GeneratedDashboard.tsx'), files[0].content);
+  } finally { await client.close(); }
   const source = await readFile(appSource, 'utf8');
   await writeFile(appSource, "import GeneratedDashboard from './GeneratedDashboard';\n" +
     source.replace('createRoot(root).render(', "createRoot(root).render(location.search.includes('generated') ? <GeneratedDashboard/> : "));
@@ -129,7 +136,7 @@ try {
   const packed = await command('npm', ['pack', './packages/dashboard-kit', '--json', '--pack-destination', temp], root);
   const [{ filename, files, size }] = JSON.parse(packed.stdout);
   const paths = new Set(files.map(file => file.path));
-  for (const required of ['dist/index.js', 'dist/index.d.ts', 'dist/charts.js', 'dist/templates.d.ts', 'dist/extensions.d.ts', 'bin/odk.mjs', 'LICENSE', 'skills/dashboard-design/SKILL.md']) {
+  for (const required of ['dist/index.js', 'dist/index.d.ts', 'dist/charts.js', 'dist/templates.d.ts', 'dist/extensions.d.ts', 'dist/agent.d.ts', 'dist/agent-catalog/components.json', 'bin/mcp.mjs', 'bin/odk.mjs', 'LICENSE', 'skills/dashboard-design/SKILL.md']) {
     assert.ok(paths.has(required), required);
   }
   assert.ok(!files.some(file => file.path.startsWith('source/') || file.path.startsWith('node_modules/')));

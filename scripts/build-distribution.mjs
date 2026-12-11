@@ -3,6 +3,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
+import { buildAgentCatalog } from './agent-catalog.mjs';
 import { components, entrypoints } from './distribution-manifest.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -43,7 +44,7 @@ async function closure(roots) {
     if (files.has(path)) return;
     files.add(path);
     for (const target of (await source(path)).imports.values()) await visit(target);
-    if (['lib/table.mjs', 'lib/analytics.mjs', 'lib/workspaces.mjs', 'lib/extensions/adapters.mjs', 'lib/extensions/registry.mjs'].includes(path)) await visit(path.replace(/\.mjs$/, '.d.mts'));
+    if (['lib/table.mjs', 'lib/analytics.mjs', 'lib/workspaces.mjs', 'lib/extensions/adapters.mjs', 'lib/extensions/registry.mjs', 'lib/agent/planner.mjs', 'lib/builder/model.mjs', 'lib/builder/output.mjs', 'lib/builder/samples.mjs'].includes(path)) await visit(path.replace(/\.mjs$/, '.d.mts'));
   }
   for (const item of roots) await visit(item);
   return [...files].sort();
@@ -77,11 +78,11 @@ for (const path of [sources, registry, publicRegistry, join(pkg, 'dist'), join(p
   await rm(path, { recursive: true, force: true });
 }
 const styles = standaloneStyles(await readFile(join(root, 'app/globals.css'), 'utf8'));
-const allRoots = [...Object.values(components).flatMap(([, , roots]) => roots), 'lib/extensions/adapters.mjs', 'lib/extensions/registry.mjs', 'components/extensions/data-resource.tsx'];
+const allRoots = [...Object.values(components).flatMap(([, , roots]) => roots), 'lib/extensions/adapters.mjs', 'lib/extensions/registry.mjs', 'components/extensions/data-resource.tsx', 'lib/agent/planner.mjs', 'lib/builder/output.mjs'];
 const files = await closure(allRoots);
 for (const file of files) await write(sources, file, (await source(file)).content);
 for (const [name, lines] of Object.entries(entrypoints)) {
-  await write(sources, name + '.tsx', "'use client';\n" + lines.join('\n') + '\n');
+  await write(sources, name + '.tsx', (name === 'agent' ? '' : "'use client';\n") + lines.join('\n') + '\n');
 }
 execFileSync(process.execPath, [join(root, 'node_modules/typescript/bin/tsc'), '-p', join(pkg, 'tsconfig.json')], { stdio: 'inherit' });
 for (const file of files.filter(file => file.endsWith('.mjs') || file.endsWith('.d.mts'))) {
@@ -121,4 +122,5 @@ for (const [name, [title, type, roots]] of Object.entries(components)) {
 }
 const registryIndex = { $schema: schema + 'registry.json', name: 'open-dashboard-kit', homepage: site, items: listed };
 for (const directory of [registry, publicRegistry]) await write(directory, 'registry.json', JSON.stringify(registryIndex, null, 2) + '\n');
+await buildAgentCatalog(root, pkg, manifest.version, listed, closure);
 console.log('Built Open Dashboard Kit ESM, declarations and ' + listed.length + ' registry items.');

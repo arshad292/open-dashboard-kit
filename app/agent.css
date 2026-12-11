@@ -1,0 +1,14 @@
+.agent-layout,.agent-results,.agent-form,.agent-fields{display:grid;gap:16px;min-width:0}
+.agent-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.agent-fields textarea{background:var(--card);border:1px solid var(--input);border-radius:8px;color:var(--foreground);padding:10px;resize:vertical}
+.agent-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.agent-findings{display:grid;gap:10px;padding:0;list-style:none;margin:8px 0}
+.agent-findings>li{border-bottom:1px solid var(--border);padding-bottom:8px;overflow-wrap:anywhere}
+.agent-findings p,.agent-form p{color:var(--muted-foreground)}
+.agent-skills .agent-skill-content{margin-top:12px;display:grid;gap:8px;min-width:0}
+.agent-skills summary{cursor:pointer;min-height:28px}
+.agent-skills .template-card{overflow:hidden}
+.agent-skills .agent-instructions{max-height:28rem}
+.agent-skill-ref{padding-block:8px}
+.agent-skill-command{overflow-wrap:anywhere}
+@media(max-width:500px){.agent-options{grid-template-columns:1fr}}

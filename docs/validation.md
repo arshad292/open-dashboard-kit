@@ -8,6 +8,7 @@ npm test
 npm run lint
 npm run typecheck
 npm run build
+npm run test:mcp
 npm audit --audit-level=high
 npx playwright install chromium
 npm run test:e2e
@@ -46,3 +47,9 @@ Single mobile-profile Lighthouse 13.7.0 runs against a local Next.js production 
 | /builder | 94 | 100 | 100 | 2.69 s | 182 ms | 0 |
 
 Use `node scripts/measure-initial-js.mjs` with the production server running to sum gzip sizes of unique scripts explicitly listed in route HTML. Measured initial script sizes were 346.5 KiB for analytics, 208.5 KiB for the overview, 228.9 KiB for the builder, 211.0 KiB for the playground, and 211.6 KiB for integrations. Dynamic chunks and browser cache behavior are outside that calculation. The gallery only mounts the dashboard iframe when requested, and the builder dynamically loads its chart renderer. The builder's largest-contentful-paint result and analytics script size are areas to remeasure after further changes.
+
+## AI-native workflows
+
+The SDK suite tests current and legacy local stdio negotiation, rejected input, multiple dashboard briefs and generated TSX. The clean package integration calls MCP from the installed archive, compiles its generated TSX and renders the result in an independent React application.
+
+Run `npm run benchmark:agent` to measure ten sessions of three fixture-based workflows. The [benchmark](agent-benchmark.md) records timing scope and output sizes. It does not measure paid model quality or customer adoption.

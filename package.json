@@ -1,6 +1,6 @@
 {
   "name": "open-dashboard-kit-site",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "license": "MIT",
   "description": "Reusable dashboard templates and agent skills for React developers.",
@@ -23,9 +23,12 @@
     "build:distribution": "node scripts/build-distribution.mjs",
     "prebuild": "npm run build:distribution",
     "predev": "npm run build:distribution",
-    "test:integration": "node scripts/verify-distribution.mjs"
+    "test:integration": "node scripts/verify-distribution.mjs",
+    "test:mcp": "node --test tests/protocol/mcp.mjs",
+    "benchmark:agent": "node scripts/benchmark-agent.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
     "@radix-ui/react-dialog": "^1.1.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.468.0",
@@ -35,9 +38,11 @@
     "react-dom": "19.3.1",
     "react-is": "19.3.1",
     "recharts": "^3.0.0",
-    "tailwind-merge": "^3.0.0"
+    "tailwind-merge": "^3.0.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
     "@playwright/test": "1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.0.0",

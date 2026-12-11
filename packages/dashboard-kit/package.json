@@ -1,6 +1,6 @@
 {
   "name": "open-dashboard-kit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "description": "Reusable React dashboards, a component registry installer, and portable Agent Skills.",
   "license": "MIT",
@@ -49,6 +49,10 @@
     "./extensions": {
       "types": "./dist/extensions.d.ts",
       "import": "./dist/extensions.js"
+    },
+    "./agent": {
+      "types": "./dist/agent.d.ts",
+      "import": "./dist/agent.js"
     }
   },
   "sideEffects": [
@@ -64,5 +68,9 @@
     "lucide-react": "^0.468.0",
     "recharts": "^3.0.0",
     "tailwind-merge": "^3.0.0"
+  },
+  "optionalDependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
+    "zod": "4.6.7"
   }
 }

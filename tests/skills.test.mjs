@@ -8,7 +8,7 @@ import { parseDocument } from 'yaml';
 const root = fileURLToPath(new URL('../skills/', import.meta.url));
 const mirror = fileURLToPath(new URL('../.claude/skills/', import.meta.url));
 const allowed = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
-const names = ['dashboard-accessibility', 'dashboard-code-review', 'dashboard-design', 'data-visualization', 'design-system', 'logistics-dashboard', 'responsive-layout', 'ui-ux-design'];
+const names = ['component-development', 'dashboard-accessibility', 'dashboard-code-review', 'dashboard-design', 'dashboard-generation', 'dashboard-security-review', 'dashboard-testing', 'data-integration', 'data-visualization', 'design-system', 'frontend-performance', 'logistics-dashboard', 'responsive-layout', 'ui-ux-design'];
 
 async function folders(path) {
   return (await readdir(path, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
@@ -25,7 +25,7 @@ async function files(path, base = '') {
 
 const isText = (value, limit) => typeof value === 'string' && value.trim().length > 0 && [...value].length <= limit;
 
-test('the canonical and Claude directories contain all eight documented skills', async () => {
+test('the canonical and Claude directories contain all documented skills', async () => {
   assert.deepEqual(await folders(root), names);
   assert.deepEqual(await folders(mirror), names);
 });

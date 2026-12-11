@@ -5,7 +5,7 @@ const entries = {
     title: 'Install Open Dashboard Kit',
     intro: 'Choose a versioned npm tarball for imports or install source files with shadcn.',
     sections: [
-      { title: 'Install the release asset', text: 'Download the .tgz from the GitHub release and install it from the root of your React 19 project. The npm package is awaiting registry publication.', code: 'npm install ./open-dashboard-kit-0.4.0.tgz\nnpm exec -- odk list' },
+      { title: 'Install the release asset', text: 'Download the .tgz from the GitHub release and install it from the root of your React 19 project. The npm package is awaiting registry publication.', code: 'npm install ./open-dashboard-kit-0.5.0.tgz\nnpm exec -- odk list' },
       { title: 'Build the archive from source', text: 'Use Node.js 22 or later. Run these commands in the toolkit checkout, then install the resulting tarball in your existing application.', code: 'npm ci\nnpm run build:distribution\nnpm pack ./packages/dashboard-kit' },
       { title: 'Install source with shadcn', text: 'Use shadcn 4.24.1 in your project. The registry writes into odk/ and declares the minimum runtime dependencies for each item.', code: 'npx shadcn@4.24.1 add https://open-dashboard-kit.vercel.app/r/odk-data-table.json' },
       { title: 'Add a full dashboard', text: 'Import the installed default component from odk/templates/logistics. Replace logistics with another template name to install a different domain example.', code: 'npx shadcn@4.24.1 add https://open-dashboard-kit.vercel.app/r/odk-logistics.json' },
@@ -44,7 +44,7 @@ const entries = {
   },
   agents: {
     title: 'Install Agent Skills',
-    intro: 'The eight skills pair short instructions with worked references and release checklists.',
+    intro: 'The fourteen skills pair short instructions with worked references and release checklists.',
     sections: [
       { title: 'Claude Code', text: 'Run the installer from your project root. It copies the full directory, including references, into .claude/skills/. Start Claude Code in the project and invoke a skill by name.', code: 'npm exec -- odk skills dashboard-design logistics-dashboard\n# In Claude Code: /dashboard-design' },
       { title: 'Other compatible agents', text: 'The portable installer stages skills in .agents/skills/. Use your own client’s documented search path and copy entire directories if it expects a different location.', code: 'npm exec -- odk skills all --agent portable' },
@@ -59,7 +59,7 @@ const entries = {
       { title: 'Start with a sample', text: 'Open the Builder from the workspace navigation. Choose Commerce, Freight, or Support, or choose New for an empty canvas. Add a widget from the library, drag its grip to rearrange it, and resize it with its pointer handle or inspector controls.' },
       { title: 'Bind a dataset', text: 'Import CSV with unique headers or JSON containing a record array or explicit columns and rows. Select a label and value column in the widget inspector. Files can contain up to 2,500 rows, 20 columns and 512 KiB.', code: '{"columns":["Team","Hours"],"rows":[["Operations",18],["Product",7]]}' },
       { title: 'Customize and save', text: 'Change tokens in Appearance, preview desktop, tablet and mobile, and save a named copy in this browser. JSON exports use schema version 1 and include the attached dataset.' },
-      { title: 'Generate React and agent prompts', text: 'Choose Export for TSX and JSON or AI prompt for the selected coding agent. Prompts contain layout and bindings, with relevant Skill links. TSX uses the verified v0.3.0 Open Dashboard Kit package.' },
+      { title: 'Generate React and agent prompts', text: 'Choose Export for TSX and JSON or AI prompt for the selected coding agent. Prompts contain layout and bindings, with relevant Skill links. TSX uses Open Dashboard Kit 0.3.0 or newer.' },
       { title: 'Optional generation', text: 'The repository includes a local provider adapter using process environment credentials. The hosted builder works without a key and does not send your dataset anywhere.' },
     ],
   },
@@ -71,6 +71,25 @@ const entries = {
       { title: 'Register view extensions', text: 'Create a registry and register a plugin with apiVersion 1. Widget, chart and template renderers accept rows and scalar options. Themes supply CSS custom-property tokens, and adapters supply load.' },
       { title: 'Handle permissions', text: 'Serve data behind your application authorization. Keep private credentials server-side. Browser Supabase integrations use a public key and Row Level Security.' },
       { title: 'Keep contracts compatible', text: 'Your application selects and renders registry entries. The public JSON dashboard remains schema v1. Use a host adapter for paging or nested responses and keep sizing limits explicit.' },
+    ],
+  },
+  mcp: {
+    title: 'Connect a coding agent via MCP',
+    intro: 'Discover React components, inspect tokens, review configurations and generate scaffolds over local stdio.',
+    sections: [
+      { title: 'Install the archive', text: 'Use Node.js 22 or later. Install the GitHub release archive with optional package dependencies enabled.', code: 'npm install ./open-dashboard-kit-0.5.0.tgz' },
+      { title: 'Register the server', text: 'Replace the example path with the absolute CLI path. Cursor and VS Code use MCP configuration files. Copy the exact paths and examples from docs/mcp.md in the GitHub repository.', code: 'codex mcp add open-dashboard-kit -- node /absolute/project/node_modules/open-dashboard-kit/bin/odk.mjs mcp\nclaude mcp add --transport stdio open-dashboard-kit -- node /absolute/project/node_modules/open-dashboard-kit/bin/odk.mjs mcp' },
+      { title: 'Plan, review and generate', text: 'Call discover_components and get_component_source. Then profile a fictional dataset, use plan_dashboard, call validate_dashboard, and use generate_dashboard_scaffold. Review the returned TSX and JSON before saving.' },
+      { title: 'Trust boundary', text: 'The local server reads a fixed catalog. Tool inputs cannot select filesystem paths, remote URLs or commands. Exports can contain rows you supply. Keep credentials out of briefs and datasets.' },
+    ],
+  },
+  planner: {
+    title: 'Plan and review dashboards',
+    intro: 'Use deterministic recommendations, dataset profiles and configuration review to turn a brief into dashboard JSON or React.',
+    sections: [
+      { title: 'Write a practical brief', text: 'State the workflow and comparison. Attach sample CSV or JSON, or use a clearly labeled synthetic example. The browser processes data locally.' },
+      { title: 'Inspect the recommendations', text: 'Check date order, numeric units, duplicate records, missing values and guessed field mapping. Prioritize accessible text equivalents for charts.' },
+      { title: 'Review and export', text: 'Review schema, data mapping, responsive spans and color contrast. Download the JSON to import into the builder or export TSX and compile it against the React package.' },
     ],
   },
   troubleshooting: {
